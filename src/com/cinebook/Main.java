@@ -26,13 +26,15 @@ public class Main implements HttpHandler {
     }
 
     public static void main(String[] args) throws IOException {
-        int port = (args.length > 0) ? Integer.parseInt(args[0]) : 8080;
+        String envPort = System.getenv("PORT");
+        int port = (args.length > 0) ? Integer.parseInt(args[0])
+                : (envPort != null && !envPort.isBlank() ? Integer.parseInt(envPort.trim()) : 8080);
         BookingManager manager = new BookingManager("data/bookings.txt");
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", new Main(manager));
         server.start();
         System.out.println("CineBook running at http://localhost:" + port);
-        if (args.length == 0 && Desktop.isDesktopSupported()) {
+        if (args.length == 0 && envPort == null && Desktop.isDesktopSupported()) {
             try { Desktop.getDesktop().browse(URI.create("http://localhost:" + port)); } catch (Exception ignored) {}
         }
     }
