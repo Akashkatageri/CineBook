@@ -52,9 +52,21 @@ public class Main implements HttpHandler {
             String json = switch (path) {
                 case "/api/state" -> stateJson();
                 case "/api/book" -> {
-                    Ticket t = manager.bookTicket(p.get("showId"), p.get("customerName"),
-                            p.get("seatNo"), p.get("ticketType"), p.get("studentId"));
-                    yield "{\"ticket\":" + ticketJson(t) + ",\"state\":" + stateJson() + "}";
+                    String seatsParam = p.get("seatNos");
+                    if (seatsParam == null || seatsParam.isBlank()) seatsParam = p.get("seatNo");
+                    String[] seats = (seatsParam == null || seatsParam.isBlank()) ? new String[0] : seatsParam.split(",");
+                    ArrayList<Ticket> booked = manager.bookMultipleTickets(
+                            p.get("showId"), p.get("customerName"), seats, p.get("ticketType"), p.get("studentId"));
+                    double totalFare = 0.0;
+                    StringBuilder arr = new StringBuilder("[");
+                    for (int i = 0; i < booked.size(); i++) {
+                        if (i > 0) arr.append(",");
+                        arr.append(ticketJson(booked.get(i)));
+                        totalFare += booked.get(i).calculateFare();
+                    }
+                    arr.append("]");
+                    totalFare = Math.round(totalFare * 100.0) / 100.0;
+                    yield "{\"tickets\":" + arr + ",\"totalFare\":" + totalFare + ",\"state\":" + stateJson() + "}";
                 }
                 case "/api/cancel" -> { manager.cancelBooking(p.get("bookingId")); yield stateJson(); }
                 case "/api/preview" -> "{\"fare\":" + manager.previewFare(p.get("showId"), p.get("ticketType"), p.get("studentId")) + "}";

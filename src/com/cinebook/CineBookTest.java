@@ -7,6 +7,7 @@ import com.cinebook.model.VIPTicket;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class CineBookTest {
     public static void main(String[] args) throws Exception {
@@ -39,9 +40,44 @@ public class CineBookTest {
             bm.cancelBooking(t1.getBookingId());
             check(!bm.findShow("S1").isSeatBooked("B3"), "Cancelled seat B3 must become available");
 
+            // 3. Multi-seat booking, atomic failure, duplicate/empty rejection, persistence
+            ArrayList<Ticket> group = bm.bookMultipleTickets("S1", "Priya", new String[]{"B2", "B3", "B4"}, "Regular", "");
+            check(group.size() == 3, "Multi-seat booking should return 3 tickets");
+            check(bm.findShow("S1").isSeatBooked("B2") && bm.findShow("S1").isSeatBooked("B3") && bm.findShow("S1").isSeatBooked("B4"),
+                    "All 3 seats B2, B3, B4 must be booked");
+            check(bm.getTotalRevenue() == 1107.5, "Revenue should be 320 + (3 * 262.5) = 1107.5");
+
+            boolean partialBlocked = false;
+            try {
+                bm.bookMultipleTickets("S1", "Kiran", new String[]{"B4", "B5"}, "Regular", "");
+            } catch (BookingException ex) {
+                partialBlocked = true;
+            }
+            check(partialBlocked, "Multi-seat booking with an occupied seat must throw BookingException");
+            check(!bm.findShow("S1").isSeatBooked("B5"), "Seat B5 must remain unbooked after failed group booking");
+
+            boolean dupBlocked = false;
+            try {
+                bm.bookMultipleTickets("S1", "Kiran", new String[]{"C1", "C1"}, "Regular", "");
+            } catch (BookingException ex) {
+                dupBlocked = true;
+            }
+            check(dupBlocked, "Duplicate seats in one request must throw BookingException");
+            check(!bm.findShow("S1").isSeatBooked("C1"), "Seat C1 must remain unbooked after duplicate error");
+
+            boolean emptyBlocked = false;
+            try {
+                bm.bookMultipleTickets("S1", "Kiran", new String[0], "Regular", "");
+            } catch (BookingException ex) {
+                emptyBlocked = true;
+            }
+            check(emptyBlocked, "Empty seat selection must throw BookingException");
+
             BookingManager reloaded = new BookingManager(tmp.toString());
-            check(reloaded.getBookings().size() == 1, "Reloaded manager must restore 1 booking");
+            check(reloaded.getBookings().size() == 4, "Reloaded manager must restore 4 bookings");
             check(reloaded.findShow("S2").isSeatBooked("C4"), "Reloaded seat C4 must remain booked");
+            check(reloaded.findShow("S1").isSeatBooked("B2") && reloaded.findShow("S1").isSeatBooked("B4"),
+                    "Reloaded multi-seat booking must remain booked");
         } finally {
             Files.deleteIfExists(tmp);
         }

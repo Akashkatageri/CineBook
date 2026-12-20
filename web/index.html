@@ -7,61 +7,121 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
-      color: #1e293b;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 45%),
+        radial-gradient(circle at bottom right, #ede9fe 0%, transparent 45%),
+        #f8fafc;
+      color: #0f172a;
       min-height: 100vh;
       padding: 24px 18px 48px;
     }
-    .container { max-width: 1050px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    /* Top Header */
+    /* Header */
     .navbar {
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
       color: #fff;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+      gap: 14px;
+      box-shadow: 0 14px 30px rgba(55, 48, 163, 0.24);
       margin-bottom: 20px;
     }
-    .brand h1 { font-size: 1.4rem; }
-    .brand p { font-size: 0.85rem; opacity: 0.9; }
-    .nav-tabs { display: flex; gap: 8px; }
-    .nav-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
     }
-    .nav-btn.active { background: #fff; color: #2563eb; border-color: #fff; }
+    .brand h1 { font-size: 1.38rem; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.83rem; opacity: 0.9; margin-top: 2px; }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.18);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .nav-btn.active {
+      background: #fff;
+      color: #1d4ed8;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }
 
-    /* Summary Cards */
+    /* Cards & Summary Stats */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }
-    .card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+    .stat-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-left: 4px solid #4f46e5;
     }
-    .stat-label { font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 700; }
-    .stat-num { font-size: 1.7rem; font-weight: 800; color: #1e293b; margin-top: 4px; }
+    .stat-card.blue { border-left-color: #2563eb; }
+    .stat-card.green { border-left-color: #059669; }
+    .stat-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      background: #eef2ff;
+    }
+    .stat-card.blue .stat-icon { background: #eff6ff; }
+    .stat-card.green .stat-icon { background: #ecfdf5; }
 
-    /* Movie Shows */
+    /* Movie Show Selector */
     .shows-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -71,111 +131,281 @@
     .show-card {
       background: #fff;
       border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
-    .show-card:hover { transform: translateY(-2px); }
+    .show-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+    }
     .show-card.selected {
       border-color: #2563eb;
-      background: #eff6ff;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.14);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
     }
-    .show-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
-    .show-meta { font-size: 0.86rem; color: #475569; margin-bottom: 8px; }
+    .show-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .show-title { font-size: 1.12rem; font-weight: 800; color: #0f172a; }
+    .active-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      background: #2563eb;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .show-meta { font-size: 0.85rem; color: #475569; margin-bottom: 12px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: #dbeafe;
       color: #1d4ed8;
     }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.low { background: #fef3c7; color: #92400e; }
+    .pill.full { background: #fee2e2; color: #991b1b; }
 
     /* Main Workspace Grid */
     .booking-layout {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.28fr 1fr;
       gap: 18px;
       align-items: start;
     }
     @media (max-width: 820px) { .booking-layout { grid-template-columns: 1fr; } }
 
-    .screen-bar {
-      background: linear-gradient(90deg, #94a3b8, #cbd5e1, #94a3b8);
-      color: #0f172a;
-      text-align: center;
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-header h3 { font-size: 1.05rem; color: #0f172a; }
+    .sub-hint { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+    .count-badge {
+      background: #eef2ff;
+      color: #4338ca;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
-      padding: 6px;
-      border-radius: 8px;
-      margin: 12px 0 18px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .seat-grid {
+
+    /* Theater Screen & Seat Map */
+    .screen-wrap { text-align: center; margin: 14px auto 20px; padding-left: 24px; max-width: 404px; }
+    .screen-arc {
+      height: 16px;
+      border-top: 5px solid #6366f1;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      box-shadow: 0 -10px 22px -6px rgba(99, 102, 241, 0.35);
+      margin-bottom: 4px;
+    }
+    .screen-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #64748b;
+    }
+    .seat-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .seat-row {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 9px;
-      margin-bottom: 16px;
+      grid-template-columns: 24px repeat(3, 1fr) 18px repeat(3, 1fr);
+      gap: 8px;
+      align-items: center;
     }
+    .row-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #64748b;
+      text-align: center;
+    }
+    .aisle { height: 1px; }
     .seat {
-      padding: 10px 4px;
-      border-radius: 9px;
+      padding: 11px 4px;
+      border-radius: 10px 10px 6px 6px;
       border: 1px solid #86efac;
+      border-bottom: 3px solid #4ade80;
       background: #dcfce7;
       color: #166534;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
-    .seat.selected { background: #2563eb; color: #fff; border-color: #1d4ed8; }
-    .seat.booked { background: #fee2e2; color: #991b1b; border-color: #fca5a5; cursor: not-allowed; }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: #475569; }
-    .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .seat:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #bbf7d0;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.18);
+    }
+    .seat.selected {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      color: #fff;
+      border-color: #1d4ed8;
+      border-bottom-color: #1e3a8a;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+    }
+    .seat.booked {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+      border-bottom-color: #f87171;
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px 4px 3px 3px;
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
 
     /* Form */
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .field { margin-bottom: 13px; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .field label { font-size: 0.81rem; font-weight: 700; color: #475569; display: block; margin-bottom: 5px; }
+    .label-row label { margin-bottom: 0; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .link-btn:hover { text-decoration: underline; }
     input, select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.94rem;
-      outline: none;
-    }
-    input:focus, select:focus { border-color: #2563eb; }
-    .fare-box {
-      background: linear-gradient(135deg, #f0f9ff, #eef2ff);
-      border: 1px solid #bfdbfe;
       border-radius: 10px;
-      padding: 12px 14px;
+      font-size: 0.93rem;
+      color: #0f172a;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Selected Seats Chips Box */
+    .seat-chips-box {
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .chips-placeholder { font-size: 0.86rem; color: #94a3b8; }
+    .seat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seat-chip:hover { background: #1d4ed8; }
+    .seat-chip.static { cursor: default; background: #dbeafe; color: #1d4ed8; }
+
+    /* Fare Summary */
+    .fare-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 13px 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin: 14px 0;
     }
-    .fare-price { font-size: 1.45rem; font-weight: 800; color: #1d4ed8; }
+    .fare-title { font-size: 0.74rem; color: #475569; font-weight: 800; letter-spacing: 0.05em; }
+    .fare-note { font-size: 0.81rem; color: #64748b; margin-top: 2px; }
+    .fare-price { font-size: 1.5rem; font-weight: 800; color: #1d4ed8; font-variant-numeric: tabular-nums; }
+
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
+      border-radius: 11px;
+      padding: 12px 16px;
       font-weight: 700;
       font-size: 0.94rem;
       cursor: pointer;
       color: #fff;
       background: linear-gradient(135deg, #2563eb, #4f46e5);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+      transition: transform 0.12s, box-shadow 0.15s;
     }
-    .btn-danger { background: #ef4444; padding: 6px 12px; font-size: 0.8rem; }
-    .err { color: #dc2626; font-size: 0.86rem; font-weight: 600; margin-top: 8px; min-height: 20px; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.3); }
+    .btn:active { transform: translateY(0); }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      box-shadow: none;
+      border: 1px solid #fecaca;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+    .btn-danger:hover { background: #ef4444; color: #fff; border-color: #ef4444; box-shadow: none; }
+    .err { color: #dc2626; font-size: 0.85rem; font-weight: 600; margin-top: 9px; min-height: 20px; }
 
     /* Bookings Table */
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f8fafc; color: #475569; font-weight: 700; }
-    .type-badge { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.89rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #475569; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: #f8fafc; }
+    .seat-pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+    }
+    .type-badge { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
     .t-Regular { background: #e0f2fe; color: #0369a1; }
     .t-VIP { background: #fef3c7; color: #b45309; }
     .t-Student { background: #dcfce7; color: #15803d; }
@@ -193,23 +423,43 @@
     }
     .receipt {
       width: 100%;
-      max-width: 400px;
+      max-width: 430px;
       background: #fff;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
       border-top: 6px solid #10b981;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 26px 55px rgba(15, 23, 42, 0.28);
     }
-    .receipt h3 { color: #065f46; margin-bottom: 10px; }
-    .receipt-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.92rem; }
+    .receipt h3 { color: #065f46; font-size: 1.18rem; margin-bottom: 4px; }
+    .receipt-sub { font-size: 0.84rem; color: #64748b; margin-bottom: 14px; }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .receipt-row strong { text-align: right; }
+    .receipt-total {
+      border-bottom: none;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 2px solid #e2e8f0;
+      font-size: 1.08rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="navbar">
       <div class="brand">
-        <h1>🎬 CineBook — Movie Ticket & Seat Booking</h1>
-        <p>Java OOP Microproject • Polymorphic Ticket Pricing & Live Seat Map</p>
+        <div class="brand-icon">🎬</div>
+        <div>
+          <h1>CineBook</h1>
+          <p>Movie Ticket & Seat Booking • Java OOP Microproject</p>
+        </div>
       </div>
       <div class="nav-tabs">
         <button id="tabBook" class="nav-btn active" onclick="switchTab('book')">Book Tickets</button>
@@ -218,17 +468,26 @@
     </header>
 
     <section class="stats">
-      <div class="card">
-        <div class="stat-label">Active Shows</div>
-        <div id="statShows" class="stat-num">3</div>
+      <div class="card stat-card">
+        <div>
+          <div class="stat-label">Active Shows</div>
+          <div id="statShows" class="stat-num">3</div>
+        </div>
+        <div class="stat-icon">🎞️</div>
       </div>
-      <div class="card">
-        <div class="stat-label">Tickets Booked</div>
-        <div id="statBookings" class="stat-num" style="color:#2563eb;">0</div>
+      <div class="card stat-card blue">
+        <div>
+          <div class="stat-label">Tickets Booked</div>
+          <div id="statBookings" class="stat-num" style="color:#2563eb;">0</div>
+        </div>
+        <div class="stat-icon">🎟️</div>
       </div>
-      <div class="card">
-        <div class="stat-label">Total Revenue</div>
-        <div id="statRevenue" class="stat-num" style="color:#059669;">₹0.00</div>
+      <div class="card stat-card green">
+        <div>
+          <div class="stat-label">Total Revenue</div>
+          <div id="statRevenue" class="stat-num" style="color:#059669;">₹0.00</div>
+        </div>
+        <div class="stat-icon">💰</div>
       </div>
     </section>
 
@@ -238,26 +497,51 @@
 
       <div class="booking-layout">
         <div class="card">
-          <h3>Select Theater Seat (<span id="activeShowTitle">Interstellar</span>)</h3>
-          <div class="screen-bar">ALL EYES THIS WAY • SCREEN</div>
-          <div id="seatGrid" class="seat-grid"></div>
+          <div class="card-header">
+            <div>
+              <h3>Select Seats — <span id="activeShowTitle">Interstellar</span></h3>
+              <p class="sub-hint">Click one or more green seats to book them together.</p>
+            </div>
+            <span id="selectedBadge" class="count-badge">0 selected</span>
+          </div>
+
+          <div class="screen-wrap">
+            <div class="screen-arc"></div>
+            <div class="screen-label">SCREEN THIS WAY</div>
+          </div>
+
+          <div id="seatGrid" class="seat-rows"></div>
+
           <div class="legend">
-            <span><span class="dot" style="background:#dcfce7;border:1px solid #86efac;"></span>Available</span>
+            <span><span class="dot" style="background:#dcfce7;border:1px solid #4ade80;"></span>Available</span>
             <span><span class="dot" style="background:#2563eb;"></span>Selected</span>
-            <span><span class="dot" style="background:#fee2e2;border:1px solid #fca5a5;"></span>Booked</span>
+            <span><span class="dot" style="background:#fee2e2;border:1px solid #f87171;"></span>Booked</span>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:14px;">Ticket Details</h3>
+          <div class="card-header" style="margin-bottom:14px;">
+            <div>
+              <h3>Ticket Details</h3>
+              <p class="sub-hint">Fill passenger info and choose a ticket class.</p>
+            </div>
+          </div>
+
           <div class="field">
             <label for="custName">Customer Name</label>
             <input id="custName" type="text" placeholder="Enter customer full name" />
           </div>
+
           <div class="field">
-            <label for="selectedSeatInput">Selected Seat</label>
-            <input id="selectedSeatInput" type="text" placeholder="Click a green seat (e.g. A1)" readonly />
+            <div class="label-row">
+              <label>Selected Seats</label>
+              <button id="clearSeatsBtn" class="link-btn hidden" type="button" onclick="clearSeats()">Clear all</button>
+            </div>
+            <div id="selectedChips" class="seat-chips-box">
+              <span class="chips-placeholder">Click seats on the map to select</span>
+            </div>
           </div>
+
           <div class="field">
             <label for="ticketType">Ticket Class (OOP Subclass)</label>
             <select id="ticketType" onchange="onTypeChange()">
@@ -266,6 +550,7 @@
               <option value="Student">Student Ticket (20% discount)</option>
             </select>
           </div>
+
           <div id="studentIdField" class="field hidden">
             <label for="studentId">Student USN / ID</label>
             <input id="studentId" type="text" placeholder="e.g. 1CE25IS002" />
@@ -273,13 +558,13 @@
 
           <div class="fare-box">
             <div>
-              <div style="font-size:0.8rem;color:#475569;font-weight:700;">CALCULATED FARE</div>
-              <div id="fareNote" style="font-size:0.8rem;color:#64748b;">Standard Seat (+5% fee)</div>
+              <div id="fareTitle" class="fare-title">ESTIMATED FARE</div>
+              <div id="fareNote" class="fare-note">Standard Seat (+5% fee)</div>
             </div>
             <div id="fareDisplay" class="fare-price">₹262.50</div>
           </div>
 
-          <button class="btn" style="width:100%;" onclick="confirmBooking()">Confirm Booking</button>
+          <button id="confirmBtn" class="btn" style="width:100%;" onclick="confirmBooking()">Confirm Booking</button>
           <div id="bookError" class="err"></div>
         </div>
       </div>
@@ -288,9 +573,12 @@
     <!-- TAB 2: ALL BOOKINGS -->
     <div id="listView" class="hidden">
       <div class="card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <h3>Booked Tickets Ledger</h3>
-          <input id="searchBox" type="text" placeholder="Search customer, movie, or ID..." style="width:260px;" oninput="renderBookings()" />
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h3>Booked Tickets Ledger</h3>
+            <p id="ledgerSubtitle" class="sub-hint">Showing 0 tickets</p>
+          </div>
+          <input id="searchBox" type="text" placeholder="Search customer, movie, seat, or ID..." style="width:280px;max-width:100%;" oninput="renderBookings()" />
         </div>
         <div style="overflow-x:auto;">
           <table>
@@ -317,6 +605,7 @@
   <div id="receiptModal" class="modal-bg hidden">
     <div class="receipt">
       <h3>✅ Booking Confirmed!</h3>
+      <p id="receiptSubtitle" class="receipt-sub">Your tickets have been saved.</p>
       <div id="receiptDetails"></div>
       <button class="btn" style="width:100%;margin-top:16px;" onclick="closeReceipt()">Done</button>
     </div>
@@ -325,7 +614,8 @@
   <script>
     let state = { shows: [], bookings: [], totalRevenue: 0, totalBookings: 0 };
     let selectedShowId = "S1";
-    let selectedSeat = "";
+    let selectedSeats = [];
+    let unitFare = 262.5;
 
     async function api(url, body) {
       const opt = body ? { method: "POST", body: new URLSearchParams(body) } : {};
@@ -348,28 +638,39 @@
       document.getElementById("statRevenue").textContent = "₹" + state.totalRevenue.toFixed(2);
       renderShows();
       renderSeatGrid();
+      renderSelectedSeats();
       renderBookings();
       await updateFarePreview();
     }
 
     function renderShows() {
-      document.getElementById("showsGrid").innerHTML = state.shows.map(s => `
-        <div class="show-card ${s.id === selectedShowId ? "selected" : ""}" onclick="selectShow('${s.id}')">
-          <div class="show-title">${esc(s.movieTitle)}</div>
-          <div class="show-meta">${esc(s.screen)} • ${esc(s.showTime)}</div>
-          <span class="pill">Base ₹${s.basePrice}</span>
-          <span class="pill" style="background:#dcfce7;color:#166534;">${s.available} / 24 seats left</span>
-        </div>
-      `).join("");
+      document.getElementById("showsGrid").innerHTML = state.shows.map(s => {
+        const isSel = s.id === selectedShowId;
+        const availCls = s.available === 0 ? "full" : (s.available <= 6 ? "low" : "ok");
+        const availText = s.available === 0 ? "Sold out" : s.available + " / 24 seats left";
+        return `
+          <div class="show-card ${isSel ? "selected" : ""}" onclick="selectShow('${esc(s.id)}')">
+            <div class="show-top">
+              <div class="show-title">${esc(s.movieTitle)}</div>
+              ${isSel ? '<span class="active-tag">✓ Selected</span>' : ''}
+            </div>
+            <div class="show-meta">${esc(s.screen)} • ${esc(s.showTime)}</div>
+            <div class="pill-row">
+              <span class="pill">Base ₹${s.basePrice}</span>
+              <span class="pill ${availCls}">${availText}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function selectShow(id) {
       selectedShowId = id;
-      selectedSeat = "";
-      document.getElementById("selectedSeatInput").value = "";
+      selectedSeats = [];
       document.getElementById("bookError").textContent = "";
       renderShows();
       renderSeatGrid();
+      renderSelectedSeats();
       updateFarePreview();
     }
 
@@ -380,34 +681,86 @@
       const rows = ["A", "B", "C", "D"];
       let html = "";
       for (const r of rows) {
+        html += `<div class="seat-row"><span class="row-label">${r}</span>`;
         for (let c = 1; c <= 6; c++) {
+          if (c === 4) html += `<span class="aisle"></span>`;
           const seat = r + c;
           const isBooked = show.bookedSeats.includes(seat);
-          const isSel = selectedSeat === seat;
+          const isSel = selectedSeats.includes(seat);
           const cls = isBooked ? "seat booked" : (isSel ? "seat selected" : "seat");
-          html += `<button class="${cls}" ${isBooked ? "disabled" : ""} onclick="pickSeat('${seat}')">${seat}</button>`;
+          html += `<button class="${cls}" type="button" ${isBooked ? "disabled" : ""} onclick="toggleSeat('${seat}')">${seat}</button>`;
         }
+        html += `</div>`;
       }
       document.getElementById("seatGrid").innerHTML = html;
     }
 
-    function pickSeat(seat) {
-      selectedSeat = seat;
-      document.getElementById("selectedSeatInput").value = seat;
+    function toggleSeat(seat) {
+      const i = selectedSeats.indexOf(seat);
+      if (i >= 0) {
+        selectedSeats.splice(i, 1);
+      } else {
+        selectedSeats.push(seat);
+        selectedSeats.sort();
+      }
       document.getElementById("bookError").textContent = "";
       renderSeatGrid();
+      renderSelectedSeats();
+      renderFareSummary();
+    }
+
+    function clearSeats() {
+      selectedSeats = [];
+      document.getElementById("bookError").textContent = "";
+      renderSeatGrid();
+      renderSelectedSeats();
+      renderFareSummary();
+    }
+
+    function renderSelectedSeats() {
+      const count = selectedSeats.length;
+      document.getElementById("selectedBadge").textContent = count + " selected";
+      document.getElementById("clearSeatsBtn").classList.toggle("hidden", count === 0);
+
+      const box = document.getElementById("selectedChips");
+      if (count === 0) {
+        box.innerHTML = `<span class="chips-placeholder">Click seats on the map to select</span>`;
+        document.getElementById("confirmBtn").textContent = "Confirm Booking";
+      } else {
+        box.innerHTML = selectedSeats.map(seat =>
+          `<button class="seat-chip" type="button" title="Remove ${esc(seat)}" onclick="toggleSeat('${esc(seat)}')">${esc(seat)} <span>×</span></button>`
+        ).join("");
+        document.getElementById("confirmBtn").textContent =
+          count === 1 ? "Confirm 1 Ticket" : "Confirm " + count + " Tickets";
+      }
     }
 
     function onTypeChange() {
       const type = document.getElementById("ticketType").value;
       document.getElementById("studentIdField").classList.toggle("hidden", type !== "Student");
-      const notes = {
-        Regular: "Standard Seat (+5% fee)",
-        VIP: "Recliner + Popcorn (+₹120)",
-        Student: "20% Student Discount Applied"
-      };
-      document.getElementById("fareNote").textContent = notes[type];
       updateFarePreview();
+    }
+
+    function renderFareSummary() {
+      const type = document.getElementById("ticketType").value;
+      const notes = {
+        Regular: "Standard (+5% fee)",
+        VIP: "Recliner + Combo (+₹120)",
+        Student: "20% Student Discount"
+      };
+      const count = selectedSeats.length;
+      if (count === 0) {
+        document.getElementById("fareTitle").textContent = "PRICE PER SEAT";
+        document.getElementById("fareNote").textContent = notes[type];
+        document.getElementById("fareDisplay").textContent = "₹" + unitFare.toFixed(2);
+      } else {
+        const total = unitFare * count;
+        document.getElementById("fareTitle").textContent =
+          count === 1 ? "TOTAL FARE (1 SEAT)" : "TOTAL FARE (" + count + " SEATS)";
+        document.getElementById("fareNote").textContent =
+          count + " × ₹" + unitFare.toFixed(2) + " • " + notes[type];
+        document.getElementById("fareDisplay").textContent = "₹" + total.toFixed(2);
+      }
     }
 
     async function updateFarePreview() {
@@ -416,7 +769,8 @@
         ticketType: document.getElementById("ticketType").value,
         studentId: document.getElementById("studentId").value
       });
-      document.getElementById("fareDisplay").textContent = "₹" + res.fare.toFixed(2);
+      unitFare = res.fare;
+      renderFareSummary();
     }
 
     async function confirmBooking() {
@@ -426,29 +780,37 @@
         const res = await api("/api/book", {
           showId: selectedShowId,
           customerName: document.getElementById("custName").value,
-          seatNo: selectedSeat,
+          seatNos: selectedSeats.join(","),
           ticketType: document.getElementById("ticketType").value,
           studentId: document.getElementById("studentId").value
         });
-        selectedSeat = "";
-        document.getElementById("selectedSeatInput").value = "";
+        selectedSeats = [];
         document.getElementById("custName").value = "";
-        showReceipt(res.ticket);
+        showReceipt(res.tickets, res.totalFare);
         await loadState();
       } catch (e) {
         err.textContent = e.message;
       }
     }
 
-    function showReceipt(t) {
+    function showReceipt(tickets, totalFare) {
+      const first = tickets[0];
+      const ids = tickets.map(t => esc(t.bookingId)).join(", ");
+      const seatsHtml = tickets.map(t => `<span class="seat-chip static">${esc(t.seatNo)}</span>`).join(" ");
+      document.getElementById("receiptSubtitle").textContent =
+        tickets.length === 1 ? "1 ticket has been reserved." : tickets.length + " tickets have been reserved together.";
+      const breakdownRow = tickets.length > 1
+        ? `<div class="receipt-row"><span>Price Breakdown</span><span>${tickets.length} × ₹${first.fare.toFixed(2)}</span></div>`
+        : "";
       document.getElementById("receiptDetails").innerHTML = `
-        <div class="receipt-row"><span>Booking ID</span><strong>${esc(t.bookingId)}</strong></div>
-        <div class="receipt-row"><span>Movie</span><strong>${esc(t.movieTitle)} (${esc(t.showTime)})</strong></div>
-        <div class="receipt-row"><span>Customer</span><strong>${esc(t.customerName)}</strong></div>
-        <div class="receipt-row"><span>Seat Number</span><strong>${esc(t.seatNo)}</strong></div>
-        <div class="receipt-row"><span>Ticket Type</span><strong>${esc(t.ticketType)}</strong></div>
-        <div class="receipt-row"><span>Details</span><span>${esc(t.extraInfo)}</span></div>
-        <div class="receipt-row" style="border:none;font-size:1.05rem;"><span>Total Paid</span><strong style="color:#059669;">₹${t.fare.toFixed(2)}</strong></div>
+        <div class="receipt-row"><span>Booking ID${tickets.length > 1 ? "s" : ""}</span><strong>${ids}</strong></div>
+        <div class="receipt-row"><span>Movie</span><strong>${esc(first.movieTitle)} (${esc(first.showTime)})</strong></div>
+        <div class="receipt-row"><span>Customer</span><strong>${esc(first.customerName)}</strong></div>
+        <div class="receipt-row"><span>Seats</span><div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;">${seatsHtml}</div></div>
+        <div class="receipt-row"><span>Ticket Type</span><strong>${esc(first.ticketType)}</strong></div>
+        <div class="receipt-row"><span>Details</span><span>${esc(first.extraInfo)}</span></div>
+        ${breakdownRow}
+        <div class="receipt-row receipt-total"><span>Total Paid</span><strong style="color:#059669;">₹${totalFare.toFixed(2)}</strong></div>
       `;
       document.getElementById("receiptModal").classList.remove("hidden");
     }
@@ -462,9 +824,11 @@
       const filtered = state.bookings.filter(b =>
         (b.bookingId + " " + b.customerName + " " + b.movieTitle + " " + b.seatNo).toLowerCase().includes(q)
       );
+      document.getElementById("ledgerSubtitle").textContent =
+        "Showing " + filtered.length + " of " + state.bookings.length + " ticket" + (state.bookings.length === 1 ? "" : "s");
       const tbody = document.getElementById("bookingsBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">No tickets booked yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:28px;">No tickets found.</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map(b => {
@@ -474,7 +838,7 @@
             <td><strong>${esc(b.bookingId)}</strong></td>
             <td>${esc(b.customerName)}</td>
             <td>${esc(b.movieTitle)} <span style="color:#64748b;font-size:0.8rem;">(${esc(b.showTime)})</span></td>
-            <td><strong>${esc(b.seatNo)}</strong></td>
+            <td><span class="seat-pill">${esc(b.seatNo)}</span></td>
             <td><span class="type-badge ${badgeCls}">${esc(b.ticketType)}</span></td>
             <td>${esc(b.extraInfo)}</td>
             <td><strong>₹${b.fare.toFixed(2)}</strong></td>

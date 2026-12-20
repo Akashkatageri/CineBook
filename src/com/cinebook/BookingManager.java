@@ -54,6 +54,52 @@ public class BookingManager {
         return ticket;
     }
 
+    public ArrayList<Ticket> bookMultipleTickets(String showId, String customerName, String[] seatNos,
+                                                 String ticketType, String studentId) throws BookingException {
+        Show show = findShow(showId);
+        if (show == null) throw new BookingException("Selected show not found.");
+        if (customerName == null || customerName.trim().isEmpty()) {
+            throw new BookingException("Customer name is required.");
+        }
+        if ("Student".equalsIgnoreCase(ticketType) && (studentId == null || studentId.trim().isEmpty())) {
+            throw new BookingException("Student ID / USN is required for Student tickets.");
+        }
+        if (seatNos == null || seatNos.length == 0) {
+            throw new BookingException("Please select at least one seat.");
+        }
+
+        // Validate every seat first so no partial booking happens if one fails
+        ArrayList<String> validSeats = new ArrayList<>();
+        for (String raw : seatNos) {
+            String seat = raw == null ? "" : raw.trim().toUpperCase();
+            if (seat.isEmpty()) continue;
+            if (!seat.matches("^[A-D][1-6]$")) {
+                throw new BookingException("Invalid seat: " + seat + " (choose A1 to D6).");
+            }
+            if (validSeats.contains(seat)) {
+                throw new BookingException("Duplicate seat selected: " + seat);
+            }
+            if (show.isSeatBooked(seat)) {
+                throw new BookingException("Seat " + seat + " is already booked for this show!");
+            }
+            validSeats.add(seat);
+        }
+        if (validSeats.isEmpty()) {
+            throw new BookingException("Please select at least one seat.");
+        }
+
+        ArrayList<Ticket> created = new ArrayList<>();
+        for (String seat : validSeats) {
+            String bookingId = "CB" + (nextId++);
+            Ticket ticket = createTicket(bookingId, show, customerName.trim(), seat, ticketType, clean(studentId));
+            show.bookSeat(seat);
+            bookings.add(ticket);
+            created.add(ticket);
+        }
+        saveToFile();
+        return created;
+    }
+
     public void cancelBooking(String bookingId) throws BookingException {
         for (int i = 0; i < bookings.size(); i++) {
             Ticket t = bookings.get(i);

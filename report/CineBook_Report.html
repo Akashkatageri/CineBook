@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Movie Ticket &amp; Seat Booking System — OOPS with JAVA Report</title>
+  <title>Movie Ticket &amp; Seat Booking System — OOPS with Java Micro Project Report</title>
   <style>
     @page {
       size: A4;
-      margin: 18mm 20mm 16mm 20mm;
+      margin: 14mm 18mm 14mm 18mm;
     }
     * { box-sizing: border-box; }
     body {
       font-family: "Times New Roman", Times, Georgia, serif;
       color: #000;
-      font-size: 12pt;
-      line-height: 1.55;
+      font-size: 11.8pt;
+      line-height: 1.5;
       margin: 0;
       background: #e5e7eb;
     }
@@ -22,7 +22,7 @@
       height: 297mm;
       margin: 12px auto;
       background: #fff;
-      padding: 18mm 22mm 16mm 22mm;
+      padding: 14mm 18mm 14mm 18mm;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
       display: flex;
       flex-direction: column;
@@ -35,164 +35,216 @@
       body { background: #fff; }
       .page {
         width: auto;
-        height: 262mm;
+        height: 268.2mm;
         margin: 0;
-        padding: 0 4mm;
+        padding: 0;
         box-shadow: none;
       }
       .page:last-child { page-break-after: auto; break-after: auto; }
     }
 
-    /* Outer Frame for Cover Page & Certificate (Pages 1 & 2) */
+    /* Bordered Frame for Cover Page (1) & Certificate (2) */
     .framed-page {
-      border: 1.8pt solid #000;
-      padding: 16px 26px 20px;
+      border: 1.2pt solid #000;
+      padding: 20px 28px 14px;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
+      position: relative;
     }
-    .vtu-h1 { font-size: 16.5pt; font-weight: bold; line-height: 1.2; }
-    .sub-bold { font-size: 12pt; font-weight: bold; }
-    .title-big { font-size: 15pt; font-weight: bold; margin: 10px 0; letter-spacing: 0.3px; }
-    .cec-name { font-size: 14.5pt; letter-spacing: 0.4px; margin-top: 4px; }
+    .frame-pno {
+      text-align: right;
+      font-size: 11.5pt;
+      margin-top: 6px;
+      padding-right: 4px;
+    }
 
-    /* Running Header & Footer */
+    /* Running Header & Footer (Pages 9–22) */
     .run-head {
       font-size: 10pt;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       padding-bottom: 4px;
-      border-bottom: 3px solid #000;
+      border-bottom: 2.6pt solid #000;
       position: relative;
       margin-bottom: 16px;
     }
     .run-head::after {
       content: "";
-      display: block;
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -6px;
-      border-bottom: 1px solid #000;
+      bottom: -4.5pt;
+      border-bottom: 1.1pt solid #000;
     }
     .run-foot {
-      border-top: 1.5px solid #000;
+      border-top: 2.6pt solid #000;
+      position: relative;
       padding-top: 5px;
-      margin-top: 12px;
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       font-size: 10.5pt;
     }
-    .roman-foot { text-align: center; font-size: 11.5pt; margin-top: 12px; }
+    .run-foot::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -4.5pt;
+      border-top: 1.1pt solid #000;
+    }
+    .plain-pno {
+      text-align: right;
+      font-size: 11.2pt;
+      margin-top: 10px;
+      padding-right: 4px;
+    }
     .content { flex: 1; }
 
     /* Headings & Text */
-    h2.chap {
-      font-size: 14pt;
-      font-weight: bold;
-      text-transform: uppercase;
-      margin: 8px 0 4px;
-    }
-    h2.chap-sub {
-      font-size: 14pt;
-      font-weight: bold;
-      text-transform: uppercase;
-      text-align: center;
-      margin: 4px 0 14px;
-    }
+    .vtu-title { font-size: 16pt; font-weight: bold; letter-spacing: 0.25px; margin-top: 8px; }
+    .sub-bold { font-size: 11.5pt; font-weight: bold; }
+    .report-title { font-size: 15pt; font-weight: bold; margin: 10px 0; }
+    .cec-title { font-size: 14pt; font-weight: bold; letter-spacing: 0.3px; margin-top: 4px; }
+
     h2.front-title {
       font-size: 14.5pt;
       font-weight: bold;
       text-transform: uppercase;
       text-align: center;
-      margin: 6px 0 24px;
+      margin: 14px 0 26px;
+      letter-spacing: 0.3px;
+    }
+    h2.chap {
+      font-size: 13.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 6px 0 2px;
+    }
+    h2.chap-sub {
+      font-size: 13.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 4px 0 18px;
     }
     h3.sec {
-      font-size: 12.5pt;
+      font-size: 12.2pt;
       font-weight: bold;
-      margin: 14px 0 8px;
+      text-transform: uppercase;
+      margin: 14px 0 7px;
     }
     h4.mod {
-      font-size: 12pt;
+      font-size: 11.6pt;
       font-weight: bold;
-      margin: 10px 0 6px;
+      margin: 11px 0 4px;
     }
     p {
       margin: 0 0 10px;
       text-align: justify;
-      font-size: 12pt;
-      line-height: 1.52;
+      font-size: 11.6pt;
+      line-height: 1.54;
     }
+    p.indent { text-indent: 28px; }
     code {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 10.5pt;
+      font-size: 9.8pt;
     }
-    ul { margin: 4px 0 10px 24px; }
-    li { margin-bottom: 5px; text-align: justify; }
+    ul { margin: 4px 0 10px 24px; padding: 0; }
+    li { margin-bottom: 5px; text-align: justify; font-size: 11.4pt; line-height: 1.48; }
 
-    /* Signatures */
+    /* Signature Blocks */
     .sig-row {
       display: flex;
       justify-content: space-between;
-      margin-top: 72px;
       text-align: center;
-      font-size: 11.5pt;
+      font-size: 11.4pt;
       font-weight: bold;
-      padding: 0 14px;
+      padding: 0 22px;
+      margin-top: auto;
+      margin-bottom: 24px;
     }
-    .right-sign {
-      text-align: right;
-      margin-top: 56px;
+    .team-sign {
+      margin-top: 110px;
+      margin-left: auto;
+      width: 245px;
       font-size: 11.5pt;
-      line-height: 1.7;
-      padding-right: 12px;
+      line-height: 1.85;
     }
+    .team-sign .row { display: flex; gap: 10px; }
+    .team-sign .lbl { width: 48px; }
 
     /* TOC & Lists */
-    .toc-row { display: flex; align-items: baseline; margin: 5.5px 0; font-size: 11.5pt; }
-    .toc-sub { padding-left: 28px; }
-    .toc-dots { flex: 1; border-bottom: 1px dotted #475569; margin: 0 8px; }
-    .bold { font-weight: bold; }
+    .toc-row {
+      display: flex;
+      align-items: baseline;
+      margin: 8.5px 0;
+      font-size: 11.5pt;
+    }
+    .toc-sub { padding-left: 34px; margin: 6.5px 0; }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1.1pt dotted #000;
+      margin: 0 6px;
+      position: relative;
+      top: -2px;
+    }
+    .toc-num { min-width: 26px; text-align: right; }
 
     /* Tables */
-    table { width: 100%; border-collapse: collapse; margin: 10px 0 8px; font-size: 11pt; }
-    th, td { border: 1px solid #000; padding: 6px 10px; text-align: left; }
-    th { font-weight: bold; background: #f8fafc; }
-
-    /* Figures, Code & UI Screenshots */
-    .fig { text-align: center; margin: 10px 0; break-inside: avoid; }
-    .fig-cap { font-size: 10.5pt; font-weight: bold; margin-top: 6px; }
-    .code-win {
-      background: #1e293b;
-      color: #f1f5f9;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 8.2pt;
-      line-height: 1.32;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 6px;
+      font-size: 10.6pt;
+    }
+    th, td {
+      border: 0.9pt solid #000;
+      padding: 6px 8px;
       text-align: left;
-      white-space: pre-wrap;
-      margin: 6px 0;
+      vertical-align: top;
+      line-height: 1.38;
     }
-    .code-bar {
-      background: #0f172a;
-      color: #93c5fd;
-      padding: 3px 10px;
-      margin: -6px -10px 6px;
-      border-radius: 5px 5px 0 0;
-      font-size: 8.1pt;
-      font-weight: bold;
-      border-bottom: 1px solid #334155;
+    th { font-weight: bold; text-transform: uppercase; font-size: 10pt; }
+    .tbl-cap {
+      text-align: center;
+      font-size: 10.5pt;
+      margin: 4px 0 12px;
     }
+
+    /* Figures & Screenshots */
+    .fig { text-align: center; margin: 10px 0; break-inside: avoid; }
+    .fig-cap { font-size: 10.8pt; margin-top: 6px; }
     .ui-shot {
-      width: 90%;
+      width: 82%;
       max-height: 92mm;
       object-fit: contain;
-      border: 1px solid #64748b;
-      border-radius: 4px;
+      border: 1pt solid #64748b;
+      border-radius: 3px;
+      display: block;
+      margin: 0 auto;
     }
+    .ui-shot-tall {
+      width: 88%;
+      max-height: 102mm;
+      object-fit: contain;
+      border: 1pt solid #64748b;
+      border-radius: 3px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Pseudo Code */
+    .pseudo {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 11.1pt;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      margin: 4px 0 0 8px;
+    }
+    a.ref-link { color: #1d4ed8; text-decoration: underline; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -201,35 +253,42 @@
   <div class="page">
     <div class="framed-page">
       <div>
-        <div class="vtu-h1">VISVESVARAYA TECHNOLOGICAL<br/>UNIVERSITY</div>
-        <div class="sub-bold" style="margin-top:4px;">Jnana Sangama, Belgaum-590014</div>
-        <img src="assets/vtu_logo.jpg" alt="VTU Logo" style="width:118px;height:auto;margin:10px auto 6px;display:block;" />
-        <div class="sub-bold" style="font-size:12.5pt;margin-top:6px;">OBJECT ORIENTED PROGRAMMING WITH JAVA (1BCS302)<br/>Microproject</div>
-        <div class="sub-bold" style="margin-top:6px;">A Report On</div>
-        <div class="title-big">"MOVIE TICKET &amp; SEAT BOOKING SYSTEM"</div>
-        <div class="sub-bold" style="font-size:11.5pt;margin-top:8px;">
-          Submitted in fulfillment of the Requirements for the III Semester of the Degree<br/>
-          of<br/>
-          Bachelor of Engineering in Information Science &amp; Engineering
+        <div class="vtu-title">VISVESVARAYA TECHNOLOGICAL UNIVERSITY</div>
+        <div class="sub-bold" style="margin-top:8px;font-size:11pt;">Jnana Sangama, Belgaum-590014</div>
+        <img src="assets/vtu_logo.jpg" alt="VTU Logo" style="width:118px;height:auto;margin:12px auto 10px;display:block;" />
+        <div class="sub-bold" style="font-size:12.5pt;margin-top:4px;">OOPS WITH JAVA (1BCS302) MICRO PROJECT</div>
+        <div class="sub-bold" style="margin-top:10px;font-size:11.8pt;">A Report On</div>
+        <div class="report-title">&ldquo;MOVIE TICKET &amp; SEAT BOOKING SYSTEM&rdquo;</div>
+        <div class="sub-bold" style="font-size:10.6pt;margin-top:10px;">
+          Submitted in partial fulfilment of the requirements for the III Semester of the Degree of
+        </div>
+        <div class="sub-bold" style="font-size:12.2pt;margin-top:10px;line-height:1.8;">
+          BACHELOR OF ENGINEERING IN<br/>
+          INFORMATION SCIENCE AND ENGINEERING
         </div>
       </div>
 
-      <div class="sub-bold" style="line-height:1.6;">
+      <div style="line-height:1.95;margin-top:6px;">
         By<br/>
-        <span style="font-size:12.5pt;">AKASH KATAGERI</span><br/>
-        1CE25IS002
+        <span class="sub-bold" style="font-size:11.8pt;">AKASH KATAGERI (1CE25IS002)</span><br/>
+        <span class="sub-bold" style="font-size:11.8pt;">MOURYA K (1CE25IS032)</span>
       </div>
 
-      <div class="sub-bold" style="line-height:1.5;">
-        Under the Guidance of<br/>
-        Mrs SHEEBA FARHEEN<br/>
-        Asst Prof., Dept of ISE
+      <div style="line-height:1.7;margin-top:4px;">
+        <span class="sub-bold">Under the Guidance of</span><br/>
+        <span class="sub-bold" style="font-size:12pt;">Mrs. SHEEBA FARHEEN</span><br/>
+        Assistant Professor,<br/>
+        Department of ISE
       </div>
 
       <div>
-        <img src="assets/cec_logo.jpg" alt="CEC Logo" style="width:105px;height:auto;margin:4px auto 4px;display:block;" />
-        <div class="cec-name">CITY ENGINEERING COLLEGE</div>
-        <div style="font-size:11.5pt;margin-top:2px;">Doddakallasandra, Kanakapura Road,<br/>Bengaluru-560061</div>
+        <img src="assets/cec_logo.jpg" alt="CEC Logo" style="width:108px;height:auto;margin:4px auto 6px;display:block;" />
+        <div class="cec-title">CITY ENGINEERING COLLEGE</div>
+        <div style="font-size:11pt;margin-top:4px;line-height:1.45;">
+          Doddakallasandra, Kanakapura Road,<br/>
+          Bengaluru &ndash; 560061
+        </div>
+        <div class="frame-pno">1</div>
       </div>
     </div>
   </div>
@@ -238,21 +297,25 @@
   <div class="page">
     <div class="framed-page" style="justify-content:flex-start;">
       <div>
-        <div class="vtu-h1" style="font-size:14.5pt;margin-top:6px;">CITY ENGINEERING COLLEGE</div>
-        <div class="sub-bold" style="margin-top:3px;">Doddakallasandra, Kanakapura Road, Bengaluru-560061</div>
-        <div class="sub-bold" style="font-size:12.5pt;margin-top:16px;">DEPARTMENT OF INFORMATION SCIENCE AND ENGINEERING</div>
-        <img src="assets/cec_logo.jpg" alt="CEC Logo" style="width:100px;height:auto;margin:16px auto 12px;display:block;" />
-        <div class="title-big" style="font-size:15pt;margin:16px 0 22px;">CERTIFICATE</div>
+        <div class="cec-title" style="font-size:14.5pt;margin-top:18px;">CITY ENGINEERING COLLEGE</div>
+        <div class="sub-bold" style="font-size:11.2pt;margin-top:8px;">Doddakallasandra, Kanakapura Road, Bengaluru &ndash; 560061</div>
+        <div class="sub-bold" style="font-size:12pt;margin-top:14px;">DEPARTMENT OF INFORMATION SCIENCE AND ENGINEERING</div>
+        <img src="assets/cec_logo.jpg" alt="CEC Logo" style="width:102px;height:auto;margin:22px auto 16px;display:block;" />
+        <div class="report-title" style="font-size:15pt;margin:14px 0 26px;">CERTIFICATE</div>
       </div>
 
-      <p style="line-height:1.72;margin:0 8px;">
-        Certified that the Project Topic entitled <strong>"MOVIE TICKET &amp; SEAT BOOKING SYSTEM"</strong> has been carried out as a Microproject in the subject <strong>OBJECT ORIENTED PROGRAMMING WITH JAVA (1BCS302)</strong> by <strong>AKASH KATAGERI (1CE25IS002)</strong>, Bonafide student of City Engineering College in partial fulfilment for the award of Bachelor of Engineering in Information Science and Engineering of the Visveswaraya Technological University, Belgaum during the year 2026-2027. It is certified that all corrections/suggestions indicated for Internal Assessment have been incorporated in the Report deposited in the departmental library.
+      <p style="line-height:1.85;margin:0 6px;font-size:11.6pt;">
+        Certified that the project report entitled <strong>&ldquo;MOVIE TICKET &amp; SEAT BOOKING SYSTEM&rdquo;</strong> has been carried out as a Micro Project in the subject <strong>OOPS WITH JAVA (1BCS302)</strong> by <strong>AKASH KATAGERI (1CE25IS002)</strong> and <strong>MOURYA K (1CE25IS032)</strong>, bonafide students of City Engineering College, in partial fulfilment of the requirements for the award of the Bachelor of Engineering in Information Science and Engineering of Visvesvaraya Technological University during the academic year 2026&ndash;2027.
+      </p>
+      <p style="line-height:1.85;margin:6px 6px 0;font-size:11.6pt;">
+        It is certified that all corrections and suggestions indicated for internal assessment have been incorporated in the report deposited in the departmental library.
       </p>
 
-      <div class="sig-row" style="margin-top:auto;padding-bottom:24px;">
-        <div>Mrs. SHEEBA FARHEEN<br/><span style="font-size:10.5pt;">Asst. Prof, Dept. of ISE</span></div>
-        <div>Dr. SAKTHIVEL B<br/><span style="font-size:10.5pt;">Head, Dept. of ISE</span></div>
+      <div class="sig-row">
+        <div style="line-height:1.65;">Mrs. SHEEBA FARHEEN<br/><span style="font-size:10.8pt;">Assistant Professor, Dept. of ISE</span></div>
+        <div style="line-height:1.65;">Dr. SAKTHIVEL B<br/><span style="font-size:10.8pt;">Head, Dept. of ISE</span></div>
       </div>
+      <div class="frame-pno">2</div>
     </div>
   </div>
 
@@ -260,679 +323,710 @@
   <div class="page">
     <div class="content">
       <h2 class="front-title">DECLARATION</h2>
-      <p style="line-height:1.7;">
-        I declare that this project report titled <strong>MOVIE TICKET &amp; SEAT BOOKING SYSTEM</strong> submitted in partial fulfillment of the degree of Bachelor of Engineering in Information Science and Engineering is a record of original work carried out by me under the supervision of <strong>Mrs. SHEEBA FARHEEN</strong>, and has not formed the basis for the award of any other degree, in this or any other Institution or University. In keeping with the ethical practice in reporting scientific information, due acknowledgements have been made wherever the findings of others have been cited.
+      <p style="line-height:1.8;">
+        We hereby declare that the project report titled <strong>&ldquo;MOVIE TICKET &amp; SEAT BOOKING SYSTEM&rdquo;</strong> submitted in partial fulfilment of the requirements for the award of the Bachelor of Engineering in Information Science and Engineering is a record of the work carried out by us under the guidance of <strong>Mrs. SHEEBA FARHEEN</strong>, Assistant Professor, Department of Information Science and Engineering, City Engineering College, and has not formed the basis for the award of any other degree, in this or any other Institution or University. Wherever information from other sources has been used, due acknowledgement has been provided.
       </p>
-      <div class="right-sign">
-        Name: <strong>AKASH KATAGERI</strong><br/>
-        USN: <strong>1CE25IS002</strong>
+      <div class="team-sign" style="margin-top:210px;">
+        <div class="row"><span class="lbl">Name:</span><strong>AKASH KATAGERI</strong></div>
+        <div class="row"><span class="lbl">USN:</span><strong>1CE25IS002</strong></div>
+        <div style="height:22px;"></div>
+        <div class="row"><span class="lbl">Name:</span><strong>MOURYA K</strong></div>
+        <div class="row"><span class="lbl">USN:</span><strong>1CE25IS032</strong></div>
       </div>
     </div>
-    <div class="roman-foot">i</div>
+    <div class="plain-pno">3</div>
   </div>
 
   <!-- PAGE 4: ACKNOWLEDGEMENT -->
   <div class="page">
     <div class="content">
       <h2 class="front-title">ACKNOWLEDGEMENT</h2>
-      <p>While presenting this Project on <strong>“MOVIE TICKET &amp; SEAT BOOKING SYSTEM”</strong>, I feel that it is my duty to acknowledge the help rendered to me by various persons.</p>
-      <p>Firstly, I take this opportunity to thank my college <strong>“CITY ENGINEERING COLLEGE”</strong> for providing all the resources required to successfully complete the <strong>OBJECT ORIENTED PROGRAMMING WITH JAVA (1BCS302)</strong> Microproject report.</p>
-      <p>I would like to express my heartfelt gratitude to <strong>Dr. P C Srikanth</strong>, Principal, CEC, Bangalore and <strong>Dr. Sakthivel B</strong>, Head of Dept, Information Science and Engineering for extending their support.</p>
-      <p>I am very grateful to my guide, <strong>Mrs. SHEEBA FARHEEN</strong>, Asst. Prof., Department of Information Science and Engineering, for guidance and valuable advice at every stage of this activity which helped me in the successful completion of my microproject. Her guidance and support were truly invaluable.</p>
-      <p>I am also indebted to my Parents and Friends for their continued moral and material support throughout the course of this project and in finalizing the presentation. My hearty thanks to all those who have contributed bits, bytes, and words to accomplish this Project Report.</p>
-      <div class="right-sign">
-        Name: <strong>AKASH KATAGERI</strong><br/>
-        USN: <strong>1CE25IS002</strong>
+      <p style="line-height:1.75;margin-bottom:14px;">
+        While presenting this Project on <strong>&ldquo;MOVIE TICKET &amp; SEAT BOOKING SYSTEM&rdquo;</strong>, we feel that it is our duty to acknowledge the help rendered to us by various persons.
+      </p>
+      <p style="line-height:1.75;margin-bottom:14px;">
+        Firstly, we take this opportunity to thank our college <strong>&ldquo;CITY ENGINEERING COLLEGE&rdquo;</strong> for providing all the resources required to successfully complete this micro project.
+      </p>
+      <p style="line-height:1.75;margin-bottom:14px;">
+        We would like to express our heartfelt gratitude to <strong>Dr. P. C. Srikanth</strong>, Principal, CEC, Bangalore, and <strong>Dr. B. Sakthivel</strong>, Head of Department, Information Science and Engineering, for extending their support.
+      </p>
+      <p style="line-height:1.75;margin-bottom:14px;">
+        We are very grateful to our guide, <strong>Mrs. SHEEBA FARHEEN</strong>, Assistant Professor, Department of Information Science and Engineering, for her guidance and valuable advice at every stage of this project, which helped us in its successful completion. Her guidance and support were truly invaluable.
+      </p>
+      <p style="line-height:1.75;">
+        We are also indebted to our parents and friends for their continued moral and material support throughout the course of the project and for helping us finalize the presentation. Our heartfelt thanks to all those who have contributed their time and effort to accomplish this Project Report.
+      </p>
+      <div class="team-sign" style="margin-top:86px;">
+        <div class="row"><span class="lbl">Name:</span><strong>AKASH KATAGERI</strong></div>
+        <div class="row"><span class="lbl">USN:</span><strong>1CE25IS002</strong></div>
+        <div style="height:20px;"></div>
+        <div class="row"><span class="lbl">Name:</span><strong>MOURYA K</strong></div>
+        <div class="row"><span class="lbl">USN:</span><strong>1CE25IS032</strong></div>
       </div>
     </div>
-    <div class="roman-foot">ii</div>
+    <div class="plain-pno">4</div>
   </div>
 
   <!-- PAGE 5: ABSTRACT -->
   <div class="page">
     <div class="content">
       <h2 class="front-title">ABSTRACT</h2>
-      <p>
-        The Movie Ticket &amp; Seat Booking System (CineBook) is a web-based desktop application developed using Core Java (JDK 21) Object-Oriented Programming concepts, JDK's built-in <code>HttpServer</code>, HTML, CSS, and JavaScript. The system is designed to automate cinema show selection, theater seat reservation, fare calculation, and booking cancellation, replacing traditional manual counter registers.
+      <p style="line-height:1.75;margin-bottom:16px;">
+        The Movie Ticket &amp; Seat Booking System (CineBook) is a lightweight Java-based web application developed to automate movie show selection, interactive theater seat reservation, polymorphic fare calculation, and ticket cancellation. It provides a clean browser interface featuring active movie shows, a visual 24-seat map (rows A&ndash;D, columns 1&ndash;6 with a center aisle), live fare previews, confirmation receipts, and a searchable bookings ledger.
       </p>
-      <p>
-        The application follows a clean three-layer OOP architecture in which the Presentation Layer (HTML/CSS/JS) communicates with the embedded Java Server Layer (<code>Main.java</code>) and Domain/Persistence Layer (<code>BookingManager</code>, <code>Show</code>, and <code>Ticket</code> hierarchy). Users can browse active shows, click interactive seat buttons (A1–D6), preview category-based ticket fares live, confirm bookings with an instant digital receipt, search records, and cancel bookings.
+      <p style="line-height:1.75;margin-bottom:16px;">
+        The application is built purely with Core Java (JDK 21) and its built-in <code>com.sun.net.httpserver.HttpServer</code>, without external frameworks, JARs, or database servers. The backend is organized into two packages: <code>com.cinebook</code> (<code>Bookable</code>, <code>BookingException</code>, <code>BookingManager</code>, <code>Main</code>, and <code>CineBookTest</code>) and <code>com.cinebook.model</code> (<code>Show</code>, abstract <code>Ticket</code>, <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>). The frontend uses plain HTML, CSS, and vanilla JavaScript served from <code>web/index.html</code>.
       </p>
-      <p>
-        The Movie Ticket &amp; Seat Booking System strictly enforces Object-Oriented principles: abstraction and inheritance through an abstract <code>Ticket</code> class extended by <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>; runtime polymorphism through overridden <code>calculateFare()</code> methods; interface implementation via <code>Bookable</code> and <code>HttpHandler</code>; encapsulation in <code>Show</code>; custom exception handling via <code>BookingException</code>; and persistent storage using <code>FileWriter</code> and <code>Scanner</code>.
+      <p style="line-height:1.75;margin-bottom:16px;">
+        Users can select one or multiple available seats together in a single booking. When Confirm Booking is clicked, the backend validates the customer name, student USN (for Student tickets), seat format, duplicate entries, and current seat availability before reserving any seat, ensuring atomic multi-seat booking with no partial reservations. Ticket pricing is computed polymorphically via the overridden <code>calculateFare()</code> method across Regular (+5% fee), VIP Recliner (+Rs. 120), and Student (20% discount) subclasses.
       </p>
-      <p>
-        Overall, the project demonstrates the successful practical application of Core Java OOP concepts without external dependencies or database setup complexity, providing a reliable, visually intuitive foundation for future extensions such as multi-seat group booking, QR-code e-tickets, and SQL database integration.
+      <p style="line-height:1.75;">
+        Booking records are stored persistently in a pipe-delimited text file (<code>data/bookings.txt</code>) with Base64-encoded customer and student ID fields so data survives server restarts. The system can also be deployed using the included <code>Dockerfile</code>. The project demonstrates practical Object-Oriented Programming concepts including abstraction, inheritance, polymorphism, interfaces, encapsulation, custom exceptions, collections, and file handling.
       </p>
     </div>
-    <div class="roman-foot">iii</div>
+    <div class="plain-pno">5</div>
   </div>
 
-  <!-- PAGE 6: TABLE OF CONTENTS -->
+  <!-- PAGE 6: TABLE OF CONTENTS (PART 1) -->
   <div class="page">
     <div class="content">
       <h2 class="front-title">TABLE OF CONTENTS</h2>
-      <div class="toc-row"><span>DECLARATION</span><span class="toc-dots"></span><span>i</span></div>
-      <div class="toc-row"><span>ACKNOWLEDGEMENT</span><span class="toc-dots"></span><span>ii</span></div>
-      <div class="toc-row"><span>ABSTRACT</span><span class="toc-dots"></span><span>iii</span></div>
-      <div class="toc-row"><span>LIST OF FIGURES</span><span class="toc-dots"></span><span>iv</span></div>
-      <div class="toc-row" style="margin-bottom:14px;"><span>LIST OF TABLES</span><span class="toc-dots"></span><span>v</span></div>
+      <div style="margin-top:26px;">
+        <div class="toc-row"><span>DECLARATION</span><span class="toc-dots"></span><span class="toc-num">3</span></div>
+        <div class="toc-row"><span>ACKNOWLEDGEMENT</span><span class="toc-dots"></span><span class="toc-num">4</span></div>
+        <div class="toc-row"><span>ABSTRACT</span><span class="toc-dots"></span><span class="toc-num">5</span></div>
+        <div class="toc-row"><span>LIST OF FIGURES</span><span class="toc-dots"></span><span class="toc-num">8</span></div>
+        <div class="toc-row"><span>LIST OF TABLES</span><span class="toc-dots"></span><span class="toc-num">8</span></div>
 
-      <div class="toc-row bold"><span>CHAPTER 1: INTRODUCTION</span><span class="toc-dots"></span><span>1</span></div>
-      <div class="toc-row toc-sub"><span>1.1 OVERVIEW</span><span class="toc-dots"></span><span>1</span></div>
-      <div class="toc-row toc-sub"><span>1.2 PROBLEM STATEMENT</span><span class="toc-dots"></span><span>1</span></div>
-      <div class="toc-row toc-sub"><span>1.3 SCOPE OF THE PROJECT</span><span class="toc-dots"></span><span>1</span></div>
+        <div style="height:28px;"></div>
 
-      <div class="toc-row bold"><span>CHAPTER 2: SYSTEM ANALYSIS</span><span class="toc-dots"></span><span>2</span></div>
-      <div class="toc-row toc-sub"><span>2.1 LITERATURE REVIEW &amp; EXISTING SYSTEM</span><span class="toc-dots"></span><span>2</span></div>
-      <div class="toc-row toc-sub"><span>2.2 PROPOSED SYSTEM</span><span class="toc-dots"></span><span>2</span></div>
+        <div class="toc-row"><span>CHAPTER 1: INTRODUCTION</span><span class="toc-dots"></span><span class="toc-num">9</span></div>
+        <div class="toc-row toc-sub"><span>1.1 Overview</span><span class="toc-dots"></span><span class="toc-num">9</span></div>
+        <div class="toc-row toc-sub"><span>1.2 Problem Statement</span><span class="toc-dots"></span><span class="toc-num">9</span></div>
+        <div class="toc-row toc-sub"><span>1.3 Objectives of the Project</span><span class="toc-dots"></span><span class="toc-num">9</span></div>
+        <div class="toc-row toc-sub"><span>1.4 Scope of the Project</span><span class="toc-dots"></span><span class="toc-num">9</span></div>
 
-      <div class="toc-row bold"><span>CHAPTER 3: SYSTEM REQUIREMENT SPECIFICATION</span><span class="toc-dots"></span><span>3</span></div>
-      <div class="toc-row toc-sub"><span>3.1 HARDWARE REQUIREMENTS</span><span class="toc-dots"></span><span>3</span></div>
-      <div class="toc-row toc-sub"><span>3.2 SOFTWARE REQUIREMENTS</span><span class="toc-dots"></span><span>3</span></div>
+        <div class="toc-row" style="margin-top:12px;"><span>CHAPTER 2: SYSTEM ANALYSIS</span><span class="toc-dots"></span><span class="toc-num">10</span></div>
+        <div class="toc-row toc-sub"><span>2.1 Existing System</span><span class="toc-dots"></span><span class="toc-num">10</span></div>
+        <div class="toc-row toc-sub"><span>2.2 Proposed System</span><span class="toc-dots"></span><span class="toc-num">10</span></div>
+        <div class="toc-row toc-sub"><span>2.3 Limitations of the Current System</span><span class="toc-dots"></span><span class="toc-num">10</span></div>
 
-      <div class="toc-row bold"><span>CHAPTER 4: SYSTEM DESIGN AND METHODOLOGY</span><span class="toc-dots"></span><span>4-6</span></div>
-      <div class="toc-row toc-sub"><span>4.1 ARCHITECTURE DESIGN</span><span class="toc-dots"></span><span>4</span></div>
-      <div class="toc-row toc-sub"><span>4.2 SYSTEM FLOWCHART</span><span class="toc-dots"></span><span>5</span></div>
-      <div class="toc-row toc-sub"><span>4.3 OOP CLASS &amp; STORAGE DESIGN</span><span class="toc-dots"></span><span>6</span></div>
-
-      <div class="toc-row bold"><span>CHAPTER 5: IMPLEMENTATION</span><span class="toc-dots"></span><span>7-10</span></div>
-      <div class="toc-row toc-sub"><span>5.1 MODULE DESCRIPTION</span><span class="toc-dots"></span><span>7-10</span></div>
-
-      <div class="toc-row bold"><span>CHAPTER 6: RESULTS AND DISCUSSION</span><span class="toc-dots"></span><span>11-14</span></div>
-      <div class="toc-row toc-sub"><span>6.1 SYSTEM TESTING</span><span class="toc-dots"></span><span>11</span></div>
-      <div class="toc-row toc-sub"><span>6.2 RESULTS</span><span class="toc-dots"></span><span>12-14</span></div>
-
-      <div class="toc-row bold" style="margin-top:8px;"><span>CONCLUSION</span><span class="toc-dots"></span><span>15</span></div>
-      <div class="toc-row bold"><span>REFERENCES</span><span class="toc-dots"></span><span>16</span></div>
+        <div class="toc-row" style="margin-top:12px;"><span>CHAPTER 3: SYSTEM REQUIREMENTS</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+        <div class="toc-row toc-sub"><span>3.1 Hardware Requirements</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+        <div class="toc-row toc-sub"><span>3.2 Software Requirements</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+        <div class="toc-row toc-sub"><span>3.3 Java Components Used</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+      </div>
     </div>
+    <div class="plain-pno">6</div>
   </div>
 
-  <!-- PAGE 7: LIST OF FIGURES -->
+  <!-- PAGE 7: TABLE OF CONTENTS (PART 2) -->
+  <div class="page">
+    <div class="content">
+      <div style="margin-top:18px;">
+        <div class="toc-row"><span>CHAPTER 4: SYSTEM DESIGN</span><span class="toc-dots"></span><span class="toc-num">13</span></div>
+        <div class="toc-row toc-sub"><span>4.1 Architecture Design</span><span class="toc-dots"></span><span class="toc-num">13</span></div>
+        <div class="toc-row toc-sub"><span>4.2 Overall System Flowchart</span><span class="toc-dots"></span><span class="toc-num">14</span></div>
+
+        <div class="toc-row" style="margin-top:14px;"><span>CHAPTER 5: IMPLEMENTATION</span><span class="toc-dots"></span><span class="toc-num">15</span></div>
+        <div class="toc-row toc-sub"><span>5.1 Module Description</span><span class="toc-dots"></span><span class="toc-num">15</span></div>
+        <div class="toc-row toc-sub"><span>5.2 Java Concepts Used</span><span class="toc-dots"></span><span class="toc-num">16</span></div>
+        <div class="toc-row toc-sub"><span>5.3 Pseudo Code</span><span class="toc-dots"></span><span class="toc-num">16&ndash;17</span></div>
+
+        <div class="toc-row" style="margin-top:14px;"><span>CHAPTER 6: RESULTS AND DISCUSSION</span><span class="toc-dots"></span><span class="toc-num">18</span></div>
+        <div class="toc-row toc-sub"><span>6.1 System Testing</span><span class="toc-dots"></span><span class="toc-num">18</span></div>
+        <div class="toc-row toc-sub"><span>6.2 Results and Screenshots</span><span class="toc-dots"></span><span class="toc-num">19&ndash;20</span></div>
+
+        <div class="toc-row" style="margin-top:14px;"><span>CONCLUSION</span><span class="toc-dots"></span><span class="toc-num">21</span></div>
+        <div class="toc-row" style="margin-top:10px;"><span>REFERENCES</span><span class="toc-dots"></span><span class="toc-num">22</span></div>
+      </div>
+    </div>
+    <div class="plain-pno">7</div>
+  </div>
+
+  <!-- PAGE 8: LIST OF FIGURES & LIST OF TABLES -->
   <div class="page">
     <div class="content">
       <h2 class="front-title">LIST OF FIGURES</h2>
-      <div class="toc-row"><span>FIGURE 4.1: THREE-LAYER OOP &amp; WEB ARCHITECTURE</span><span class="toc-dots"></span><span>4</span></div>
-      <div class="toc-row"><span>FIGURE 4.2: BOOKING &amp; CANCELLATION FLOWCHART</span><span class="toc-dots"></span><span>5</span></div>
-      <div class="toc-row"><span>FIGURE 4.3: UML CLASS DIAGRAM OF CINEBOOK</span><span class="toc-dots"></span><span>6</span></div>
-      <div class="toc-row"><span>FIGURE 5.1: TICKET ABSTRACTION &amp; POLYMORPHISM MODULE</span><span class="toc-dots"></span><span>7</span></div>
-      <div class="toc-row"><span>FIGURE 5.2: SHOW MODEL &amp; BOOKABLE INTERFACE</span><span class="toc-dots"></span><span>8</span></div>
-      <div class="toc-row"><span>FIGURE 5.3: BOOKING MANAGER &amp; EXCEPTION HANDLING</span><span class="toc-dots"></span><span>9</span></div>
-      <div class="toc-row"><span>FIGURE 5.4: FILE PERSISTENCE MODULE</span><span class="toc-dots"></span><span>9</span></div>
-      <div class="toc-row"><span>FIGURE 5.5: EMBEDDED JAVA HTTP SERVER MODULE</span><span class="toc-dots"></span><span>10</span></div>
-      <div class="toc-row"><span>FIGURE 6.1: CINEBOOK HOME &amp; LIVE SEAT MAP</span><span class="toc-dots"></span><span>12</span></div>
-      <div class="toc-row"><span>FIGURE 6.2: STUDENT TICKET SEAT SELECTION &amp; FARE PREVIEW</span><span class="toc-dots"></span><span>12</span></div>
-      <div class="toc-row"><span>FIGURE 6.3: BOOKING CONFIRMATION RECEIPT MODAL</span><span class="toc-dots"></span><span>13</span></div>
-      <div class="toc-row"><span>FIGURE 6.4: UPDATED SEAT AVAILABILITY &amp; REVENUE STATS</span><span class="toc-dots"></span><span>13</span></div>
-      <div class="toc-row"><span>FIGURE 6.5: BOOKED TICKETS LEDGER TABLE</span><span class="toc-dots"></span><span>14</span></div>
-      <div class="toc-row"><span>FIGURE 6.6: LEDGER AFTER CANCELLING A RESERVATION</span><span class="toc-dots"></span><span>14</span></div>
+      <div style="margin-top:12px;">
+        <div class="toc-row"><span>Figure 2.1 Layered CineBook Application Architecture</span><span class="toc-dots"></span><span class="toc-num">11</span></div>
+        <div class="toc-row"><span>Figure 4.1 Overall System Flowchart</span><span class="toc-dots"></span><span class="toc-num">14</span></div>
+        <div class="toc-row"><span>Figure 6.1 Multi-Seat Booking Interface (Interstellar)</span><span class="toc-dots"></span><span class="toc-num">19</span></div>
+        <div class="toc-row"><span>Figure 6.2 Combined Multi-Seat Confirmation Receipt</span><span class="toc-dots"></span><span class="toc-num">19</span></div>
+        <div class="toc-row"><span>Figure 6.3 Mixed Seat States and Student Discount View</span><span class="toc-dots"></span><span class="toc-num">20</span></div>
+        <div class="toc-row"><span>Figure 6.4 Booked Tickets Ledger and Cancellation View</span><span class="toc-dots"></span><span class="toc-num">20</span></div>
+      </div>
+
+      <h2 class="front-title" style="margin-top:78px;">LIST OF TABLES</h2>
+      <div style="margin-top:12px;">
+        <div class="toc-row"><span>Table 3.1: Hardware Requirements</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+        <div class="toc-row"><span>Table 3.2: Software Requirements</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+        <div class="toc-row"><span>Table 4.1: Architecture Design</span><span class="toc-dots"></span><span class="toc-num">13</span></div>
+        <div class="toc-row"><span>Table 6.1: System Test Cases</span><span class="toc-dots"></span><span class="toc-num">18</span></div>
+      </div>
     </div>
-    <div class="roman-foot">iv</div>
+    <div class="plain-pno">8</div>
   </div>
 
-  <!-- PAGE 8: LIST OF TABLES -->
+  <!-- PAGE 9: CHAPTER 1 - INTRODUCTION -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <h2 class="front-title">LIST OF TABLES</h2>
-      <div class="toc-row"><span>TABLE 3.1: HARDWARE REQUIREMENTS</span><span class="toc-dots"></span><span>3</span></div>
-      <div class="toc-row"><span>TABLE 3.2: SOFTWARE REQUIREMENTS</span><span class="toc-dots"></span><span>3</span></div>
-      <div class="toc-row"><span>TABLE 4.1: FILE STORAGE RECORD STRUCTURE (data/bookings.txt)</span><span class="toc-dots"></span><span>6</span></div>
-      <div class="toc-row"><span>TABLE 6.1: AUTOMATED &amp; FUNCTIONAL TEST CASES</span><span class="toc-dots"></span><span>11</span></div>
-    </div>
-    <div class="roman-foot">v</div>
-  </div>
-
-  <!-- CHAPTER 1 (Page 1) -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
       <h2 class="chap">CHAPTER 1</h2>
       <h2 class="chap-sub">INTRODUCTION</h2>
 
       <h3 class="sec">1.1 OVERVIEW</h3>
-      <p>
-        The Movie Ticket &amp; Seat Booking System (CineBook) is a web-enabled application developed using Core Java (JDK 21) Object-Oriented Programming principles to manage cinema show listings, seat reservations, fare calculation, and booking cancellations efficiently. In traditional counter systems, seat allocations are often maintained manually on paper registers or disconnected spreadsheets, which can lead to double-booked seats, calculation errors across ticket tiers, and slow record verification.
+      <p class="indent">
+        Booking cinema tickets manually at a counter involves checking printed seating charts, calculating category fares by hand, and writing ticket slips for each customer. As demand increases, manual tracking becomes slow and prone to double-booking errors. A structured computer-based booking system makes seat selection, fare calculation, and record retrieval fast and reliable.
       </p>
       <p>
-        This project combines pure Java OOP classes with JDK's built-in <code>com.sun.net.httpserver.HttpServer</code> and an HTML/CSS/JavaScript frontend. The system enables users to select shows, reserve available seats interactively, compute category-specific fares accurately, inspect a searchable booking ledger, and cancel reservations with automatic seat restoration.
+        The Movie Ticket &amp; Seat Booking System (CineBook) is a lightweight web application powered by Core Java (JDK 21). It provides an interactive browser dashboard where users can choose among three scheduled shows (<em>Interstellar</em>, <em>The Odyssey</em>, and <em>Parasite</em>), select one or multiple available seats across rows A&ndash;D (columns 1&ndash;6), pick a ticket category (Regular, VIP Recliner, or Student), preview the exact total fare, generate a booking confirmation receipt, search booked tickets, and cancel reservations seat by seat.
       </p>
 
       <h3 class="sec">1.2 PROBLEM STATEMENT</h3>
       <p>
-        Managing cinema seat reservations manually becomes error-prone as show timings, ticket categories, and customer bookings grow. Conventional methods lack automated seat conflict prevention, consistent fare calculation for Regular, VIP Recliner, and Student concession tiers, and structured persistent storage.
-      </p>
-      <p>
-        CineBook addresses these challenges by enforcing per-show seat uniqueness through a <code>HashSet</code> inside the <code>Show</code> class, raising a custom checked <code>BookingException</code> when conflicts occur, encapsulating fare rules polymorphically within subclasses of <code>Ticket</code>, and storing every transaction persistently in <code>data/bookings.txt</code>.
+        Manual recording of cinema seat allocations can lead to double-booked seats, incorrect discount or convenience-fee calculations, scattered booking entries, and slow cancellation processing. There is a need for a simple, self-contained Java application that enforces seat validation rules, calculates ticket prices automatically using Object-Oriented Programming principles, allows booking multiple seats together safely, and preserves booking records across restarts.
       </p>
 
-      <h3 class="sec">1.3 SCOPE OF THE PROJECT</h3>
+      <h3 class="sec">1.3 OBJECTIVES OF THE PROJECT</h3>
+      <ul>
+        <li>To develop a clean, dependency-free movie ticket booking application using Core Java (JDK 21) and its built-in HTTP server.</li>
+        <li>To model ticket pricing through OOP concepts such as an interface (<code>Bookable</code>), an abstract base class (<code>Ticket</code>), inheritance, and runtime polymorphism.</li>
+        <li>To support interactive multi-seat selection with atomic validation so no partial booking occurs if any selected seat is invalid or already occupied.</li>
+        <li>To provide live fare preview, digital booking confirmation receipts, searchable booking records, and instant seat release upon cancellation.</li>
+        <li>To persist booking records reliably in a local file (<code>data/bookings.txt</code>) without requiring external database setup.</li>
+      </ul>
+
+      <h3 class="sec">1.4 SCOPE OF THE PROJECT</h3>
       <p>
-        The scope of the project covers managing three active movie shows (24 seats per screen from A1 to D6), three polymorphic ticket classes (<code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>), live fare calculation previews, digital receipt generation, booking search, seat release upon cancellation, and real-time revenue calculation using Core Java technologies.
+        The project focuses on core single-theater ticketing workflows with three preloaded movie shows, 24 seats per screen, three ticket classes, multi-seat booking, search, seat-level cancellation, and file persistence. It is designed as a third-semester Java micro project demonstrating practical Object-Oriented Programming concepts alongside a clean, responsive web interface.
       </p>
     </div>
-    <div class="run-foot"><span>Department of ISE</span><span>1</span></div>
+    <div class="run-foot"><span>Department of ISE</span><span>9</span></div>
   </div>
 
-  <!-- CHAPTER 2 (Page 2) -->
+  <!-- PAGE 10: CHAPTER 2 - SYSTEM ANALYSIS -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
       <h2 class="chap">CHAPTER 2</h2>
       <h2 class="chap-sub">SYSTEM ANALYSIS</h2>
 
-      <h3 class="sec">2.1 LITERATURE REVIEW &amp; EXISTING SYSTEM</h3>
+      <h3 class="sec">2.1 EXISTING SYSTEM</h3>
       <p>
-        Existing small-scale ticket booking setups primarily rely either on manual paper registers at box-office counters or basic procedural console scripts. In many traditional programs, ticket details are stored as plain parallel arrays or unvalidated text strings without proper object-oriented encapsulation. As the number of bookings increases, searching records or verifying seat occupancy becomes slow and unreliable.
-      </p>
-      <p>
-        Another major limitation of basic procedural systems is code duplication when handling multiple ticket categories. Adding promotional discounts such as Student concessions or premium VIP Recliner surcharges typically requires scattered conditional blocks across the codebase, making maintenance difficult and prone to billing inconsistencies.
-      </p>
-      <p>
-        Traditional terminal-only tools also lack a visual theater seat layout, forcing users to type seat codes blindly without seeing which seats are already occupied or which rows remain free.
+        In a traditional counter-based or notebook booking process, seat numbers, customer names, show timings, and ticket amounts are noted manually on paper registers or loose spreadsheets. Checking which seats remain open requires scanning prior rows, applying student discounts or VIP charges requires manual arithmetic, and cancelling a ticket means crossing out old lines without reliably updating total revenue or seat availability.
       </p>
 
       <h3 class="sec">2.2 PROPOSED SYSTEM</h3>
       <p>
-        The proposed system, “Movie Ticket &amp; Seat Booking System (CineBook),” is a centralized, automated Java OOP application served over a local web interface. It eliminates double bookings and manual fare mistakes by separating domain models, business logic, persistence, and presentation cleanly.
+        The proposed system (CineBook) runs an embedded Java HTTP server (<code>Main.java</code>) that serves a bright, easy-to-use browser dashboard (<code>web/index.html</code>). Users browse active show cards showing screen name, show time, base price, and remaining seats, then interact with a visual theater seat map arranged in rows A&ndash;D with a center aisle gap.
       </p>
       <p>
-        The backend models bookings using an abstract <code>Ticket</code> class implementing the <code>Bookable</code> interface, with three specialized subclasses—<code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>—each overriding <code>calculateFare()</code> to demonstrate runtime polymorphism.
+        Clicking available green seats toggles them in or out of a multi-seat selection, displaying clickable seat chips and live combined fare calculations (for example, <code>3 &times; Rs. 262.50 = Rs. 787.50</code>). On submission, <code>BookingManager</code> validates every seat first, generates sequential booking IDs (<code>CB101</code>, <code>CB102</code>, &hellip;), marks seats as booked inside each <code>Show</code>&rsquo;s <code>HashSet</code>, stores each <code>Ticket</code> object in an <code>ArrayList</code>, and writes the updated ledger to <code>data/bookings.txt</code>. Bookings can be searched and cancelled individually from the All Bookings tab, immediately freeing the seat and updating revenue.
       </p>
-      <p>
-        Each <code>Show</code> object maintains a <code>HashSet&lt;String&gt;</code> of occupied seat codes (A1–D6), allowing instant conflict detection. Invalid inputs or duplicate seat attempts throw a custom <code>BookingException</code>, returning clear feedback to the user interface without corrupting stored records.
-      </p>
-      <p>
-        Every booking and cancellation automatically updates <code>data/bookings.txt</code> using <code>FileWriter</code> and is reloaded at startup via <code>Scanner</code>, ensuring zero data loss across restarts without requiring external database servers.
-      </p>
+
+      <h3 class="sec">2.3 LIMITATIONS OF THE CURRENT SYSTEM</h3>
+      <ul>
+        <li>Uses flat-file persistence (<code>data/bookings.txt</code>) instead of a relational database such as MySQL or PostgreSQL.</li>
+        <li>Operates with three predefined movie shows and a fixed 24-seat layout (rows A&ndash;D, columns 1&ndash;6) per screen.</li>
+        <li>Does not include online payment gateway integration, QR ticket generation, or automated SMS/email alerts.</li>
+        <li>No user authentication or separate admin/customer role-based login is implemented.</li>
+        <li>Cancellation operates one ticket (one seat) at a time rather than removing an entire multi-seat group in a single click.</li>
+      </ul>
     </div>
-    <div class="run-foot"><span>Department of ISE</span><span>2</span></div>
+    <div class="run-foot"><span>Department of ISE</span><span>10</span></div>
   </div>
 
-  <!-- CHAPTER 3 (Page 3) -->
+  <!-- PAGE 11: CHAPTER 2 CONTINUED (FIGURE 2.1) -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+      <p style="margin-top:6px;">
+        Movie ticket booking applications can be built across different platforms depending on the scale of deployment, ranging from simple console utilities to full cloud-hosted web portals. For this third-semester micro project, CineBook adopts a lightweight embedded-server web architecture that runs with a single JDK 21 installation and opens directly in any modern browser.
+      </p>
+      <p>
+        The backend separates request routing (<code>Main.java</code>), business rules and file persistence (<code>BookingManager.java</code>), and domain models (<code>Show</code>, <code>Ticket</code>, <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>). A <code>Dockerfile</code> is also included so the same compiled application can run inside a container or cloud hosting service using the <code>PORT</code> environment variable.
+      </p>
+
+      <div class="fig" style="margin-top:52px;">
+        <svg width="100%" viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;display:block;margin:0 auto;">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f6d9a" />
+            </marker>
+          </defs>
+          <text x="320" y="24" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a5f">Selected Type: Embedded Java Web Booking Application</text>
+
+          <rect x="215" y="42" width="210" height="44" rx="8" fill="#edf4fc" stroke="#2c5282" stroke-width="1.6"/>
+          <text x="320" y="69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">Customer / Box-Office User</text>
+
+          <line x1="320" y1="86" x2="320" y2="112" stroke="#4f6d9a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="170" y="114" width="300" height="50" rx="8" fill="#edf4fc" stroke="#2c5282" stroke-width="1.6"/>
+          <text x="320" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">CineBook Web UI (web/index.html)</text>
+          <text x="320" y="153" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Seat Map &bull; Multi-Seat Chips &bull; Receipt &bull; Ledger</text>
+
+          <line x1="260" y1="164" x2="155" y2="196" stroke="#4f6d9a" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="380" y1="164" x2="485" y2="196" stroke="#4f6d9a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="35" y="198" width="240" height="52" rx="8" fill="#edf4fc" stroke="#2c5282" stroke-width="1.6"/>
+          <text x="155" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">Main.java (HttpServer)</text>
+          <text x="155" y="237" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">/api/state, /book, /cancel, /preview</text>
+
+          <rect x="365" y="198" width="240" height="52" rx="8" fill="#edf4fc" stroke="#2c5282" stroke-width="1.6"/>
+          <text x="485" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">BookingManager &amp; OOP Models</text>
+          <text x="485" y="237" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Show (HashSet) &bull; Ticket Subclasses</text>
+
+          <line x1="275" y1="224" x2="363" y2="224" stroke="#4f6d9a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <line x1="155" y1="250" x2="265" y2="263" stroke="#4f6d9a" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="485" y1="250" x2="375" y2="263" stroke="#4f6d9a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="195" y="264" width="250" height="42" rx="8" fill="#edf4fc" stroke="#2c5282" stroke-width="1.6"/>
+          <text x="320" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">Persistent File (data/bookings.txt)</text>
+        </svg>
+        <div class="fig-cap" style="margin-top:12px;">Figure 2.1 Layered CineBook Application Architecture</div>
+      </div>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>11</span></div>
+  </div>
+
+  <!-- PAGE 12: CHAPTER 3 - SYSTEM REQUIREMENTS -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
       <h2 class="chap">CHAPTER 3</h2>
       <h2 class="chap-sub">SYSTEM REQUIREMENTS AND SPECIFICATIONS</h2>
+
+      <h3 class="sec">3.1 HARDWARE REQUIREMENTS</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%;">SL. NO.</th>
+            <th style="width:28%;">COMPONENT</th>
+            <th style="width:60%;">SPECIFICATION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Processor</td><td>Intel Core i3 or equivalent and above</td></tr>
+          <tr><td>2</td><td>RAM</td><td>4 GB or above</td></tr>
+          <tr><td>3</td><td>Storage</td><td>At least 500 MB free disk space for JDK and project files</td></tr>
+          <tr><td>4</td><td>Input Devices</td><td>Keyboard and mouse / trackpad</td></tr>
+          <tr><td>5</td><td>Display</td><td>Standard monitor or laptop display (1024&times;768 or higher)</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">Table 3.1: Hardware Requirements</div>
+
+      <h3 class="sec">3.2 SOFTWARE REQUIREMENTS</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%;">SL. NO.</th>
+            <th style="width:30%;">SOFTWARE / TOOL</th>
+            <th style="width:58%;">PURPOSE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Operating System</td><td>Windows 10/11, Linux, or macOS</td></tr>
+          <tr><td>2</td><td>Programming Language</td><td>Java (JDK 21, zero external JAR dependencies)</td></tr>
+          <tr><td>3</td><td>Server API</td><td><code>com.sun.net.httpserver.HttpServer</code> (built into JDK)</td></tr>
+          <tr><td>4</td><td>Frontend Technologies</td><td>HTML5, CSS3, and Vanilla JavaScript (Fetch API)</td></tr>
+          <tr><td>5</td><td>Java Collections &amp; I/O</td><td><code>ArrayList</code>, <code>HashSet</code>, <code>HashMap</code>, <code>FileWriter</code>, <code>Scanner</code>, <code>Base64</code></td></tr>
+          <tr><td>6</td><td>Web Browser</td><td>Google Chrome, Microsoft Edge, or Firefox</td></tr>
+          <tr><td>7</td><td>Packaging / Hosting</td><td>Windows batch launcher (<code>run.bat</code>) and <code>Dockerfile</code> (Eclipse Temurin 21)</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">Table 3.2: Software Requirements</div>
+
+      <h3 class="sec">3.3 JAVA COMPONENTS USED</h3>
       <p>
-        To ensure smooth compilation, execution, and demonstration of the Movie Ticket &amp; Seat Booking System on standard laboratory computers, the project relies strictly on built-in JDK 21 libraries and a modern web browser, avoiding external JAR dependencies.
+        The backend uses <code>HttpServer</code> and <code>HttpExchange</code> to serve the web page and JSON REST endpoints; <code>Bookable</code> as an interface declaring <code>getBookingId()</code> and <code>calculateFare()</code>; abstract class <code>Ticket</code> with subclasses <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>; custom checked exception <code>BookingException</code>; <code>ArrayList</code> for storing shows and booked tickets; <code>HashSet</code> inside <code>Show</code> for fast duplicate seat lookup; <code>HashMap</code> for parsing POST form parameters; and <code>FileWriter</code>, <code>Scanner</code>, and <code>Base64</code> for persistent UTF-8 file storage.
       </p>
-
-      <h3 class="sec">3.1 Hardware Requirements</h3>
-      <table>
-        <thead><tr><th>Sl. No</th><th>Component</th><th>Specification</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Processor</td><td>Intel Core i3 or higher</td></tr>
-          <tr><td>2</td><td>RAM</td><td>4 GB minimum</td></tr>
-          <tr><td>3</td><td>Storage</td><td>100 MB free disk space</td></tr>
-          <tr><td>4</td><td>Input Devices</td><td>Keyboard and Mouse</td></tr>
-        </tbody>
-      </table>
-      <div class="fig-cap center" style="text-align:center;margin-bottom:20px;">Table 3.1 Hardware Requirements</div>
-
-      <h3 class="sec">3.2 Software Requirements</h3>
-      <table>
-        <thead><tr><th>Sl. No</th><th>Software</th><th>Specification</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Operating System</td><td>Windows 10 / 11 (or Linux / macOS)</td></tr>
-          <tr><td>2</td><td>Programming Language</td><td>Java (JDK 21 LTS)</td></tr>
-          <tr><td>3</td><td>Standard Java Packages</td><td><code>java.util</code>, <code>java.io</code>, <code>com.sun.net.httpserver</code></td></tr>
-          <tr><td>4</td><td>Frontend &amp; Browser</td><td>HTML5, CSS3, JavaScript (Chrome / Edge)</td></tr>
-          <tr><td>5</td><td>Data Storage</td><td>Local File Persistence (<code>data/bookings.txt</code>)</td></tr>
-        </tbody>
-      </table>
-      <div class="fig-cap center" style="text-align:center;">Table 3.2 Software Requirements</div>
     </div>
-    <div class="run-foot"><span>Department of ISE</span><span>3</span></div>
+    <div class="run-foot"><span>Department of ISE</span><span>12</span></div>
   </div>
 
-  <!-- CHAPTER 4.1 (Page 4) -->
+  <!-- PAGE 13: CHAPTER 4 - SYSTEM DESIGN -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
       <h2 class="chap">CHAPTER 4</h2>
       <h2 class="chap-sub">SYSTEM DESIGN AND METHODOLOGY</h2>
 
       <h3 class="sec">4.1 ARCHITECTURE DESIGN</h3>
       <p>
-        The system follows a clean three-layer OOP architecture. The Presentation Layer (View) consists of <code>web/index.html</code>, rendering movie show cards, an interactive 4×6 cinema seat grid, a ticket details calculator, and a searchable bookings ledger table. The Server Layer (Controller) in <code>Main.java</code> implements <code>HttpHandler</code> on JDK's built-in <code>HttpServer</code> to process HTTP requests and serialize JSON responses.
-      </p>
-      <p>
-        The Domain &amp; Persistence Layer (Model/Service) comprises <code>BookingManager</code>, <code>Show</code>, <code>Bookable</code>, <code>BookingException</code>, and the <code>Ticket</code> inheritance hierarchy, encapsulating business validation and persisting records to <code>data/bookings.txt</code>. This separation improves readability, modularity, and testability.
-      </p>
-
-      <div class="fig" style="margin-top:26px;">
-        <svg width="620" height="235" viewBox="0 0 620 235">
-          <rect x="8" y="8" width="604" height="219" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-          <text x="310" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">THREE-LAYER OOP &amp; WEB ARCHITECTURE</text>
-          <rect x="26" y="76" width="145" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-          <text x="98" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">VIEW LAYER</text>
-          <text x="98" y="128" text-anchor="middle" font-size="10" fill="#1e293b">HTML5 + CSS3 + JS</text>
-          <text x="98" y="146" text-anchor="middle" font-size="10" fill="#475569">(web/index.html)</text>
-
-          <line x1="172" y1="108" x2="228" y2="108" stroke="#2563eb" stroke-width="2"/>
-          <polygon points="228,103 236,108 228,113" fill="#2563eb"/>
-          <text x="204" y="100" text-anchor="middle" font-size="9" fill="#2563eb">HTTP POST</text>
-
-          <line x1="236" y1="136" x2="180" y2="136" stroke="#475569" stroke-width="2"/>
-          <polygon points="180,131 172,136 180,141" fill="#475569"/>
-          <text x="204" y="150" text-anchor="middle" font-size="9" fill="#475569">JSON</text>
-
-          <rect x="236" y="76" width="150" height="92" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-          <text x="311" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">SERVER LAYER</text>
-          <text x="311" y="128" text-anchor="middle" font-size="10" fill="#1e293b">JDK HttpServer</text>
-          <text x="311" y="146" text-anchor="middle" font-size="10" fill="#475569">(Main.java)</text>
-
-          <line x1="387" y1="108" x2="438" y2="108" stroke="#7c3aed" stroke-width="2"/>
-          <polygon points="438,103 446,108 438,113" fill="#7c3aed"/>
-          <text x="416" y="100" text-anchor="middle" font-size="9" fill="#7c3aed">Java Call</text>
-
-          <line x1="446" y1="136" x2="395" y2="136" stroke="#475569" stroke-width="2"/>
-          <polygon points="395,131 387,136 395,141" fill="#475569"/>
-          <text x="416" y="150" text-anchor="middle" font-size="9" fill="#475569">Ticket/Show</text>
-
-          <rect x="446" y="66" width="150" height="112" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <text x="521" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">OOP &amp; STORAGE</text>
-          <text x="521" y="115" text-anchor="middle" font-size="10" fill="#1e293b">BookingManager</text>
-          <text x="521" y="133" text-anchor="middle" font-size="10" fill="#1e293b">Ticket Hierarchy</text>
-          <text x="521" y="154" text-anchor="middle" font-size="9.5" fill="#475569">data/bookings.txt</text>
-        </svg>
-        <div class="fig-cap">Figure 4.1: Three-Layer OOP &amp; Web Architecture</div>
-      </div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>4</span></div>
-  </div>
-
-  <!-- CHAPTER 4.2 (Page 5) -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h3 class="sec">4.2 SYSTEM FLOWCHART</h3>
-      <p>
-        Figure 4.2 outlines the operational flow of CineBook from startup through ticket booking and cancellation. When launched, <code>BookingManager</code> restores saved bookings and seat locks from <code>data/bookings.txt</code>. When a user selects a show, clicks an available seat, and chooses a ticket class, the backend previews and calculates the fare polymorphically, validates constraints using <code>BookingException</code>, confirms the seat, and saves the updated state.
-      </p>
-
-      <div class="fig" style="margin-top:18px;">
-        <svg width="560" height="455" viewBox="0 0 560 455">
-          <rect x="190" y="10" width="180" height="36" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-          <text x="280" y="33" text-anchor="middle" font-size="11" font-weight="bold">Start Main &amp; Load File</text>
-          <line x1="280" y1="46" x2="280" y2="72" stroke="#334155" stroke-width="2"/>
-          <polygon points="275,70 280,78 285,70" fill="#334155"/>
-
-          <rect x="160" y="78" width="240" height="40" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-          <text x="280" y="102" text-anchor="middle" font-size="11">Select Show &amp; Click Available Seat</text>
-          <line x1="280" y1="118" x2="280" y2="144" stroke="#334155" stroke-width="2"/>
-          <polygon points="275,142 280,150 285,142" fill="#334155"/>
-
-          <rect x="150" y="150" width="260" height="44" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
-          <text x="280" y="170" text-anchor="middle" font-size="10.5">Choose Ticket Class (Regular / VIP / Student)</text>
-          <text x="280" y="185" text-anchor="middle" font-size="9.5" fill="#4338ca">Polymorphic Preview: ticket.calculateFare()</text>
-          <line x1="280" y1="194" x2="280" y2="220" stroke="#334155" stroke-width="2"/>
-          <polygon points="275,218 280,226 285,218" fill="#334155"/>
-
-          <polygon points="280,226 390,266 280,306 170,266" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <text x="280" y="263" text-anchor="middle" font-size="10.5" font-weight="bold">Valid Input &amp;</text>
-          <text x="280" y="277" text-anchor="middle" font-size="10.5" font-weight="bold">Seat Free?</text>
-
-          <line x1="390" y1="266" x2="445" y2="266" stroke="#dc2626" stroke-width="2"/>
-          <polygon points="443,261 451,266 443,271" fill="#dc2626"/>
-          <text x="417" y="258" text-anchor="middle" font-size="9.5" fill="#dc2626">No</text>
-          <rect x="451" y="242" width="102" height="48" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-          <text x="502" y="263" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">Throw</text>
-          <text x="502" y="278" text-anchor="middle" font-size="9" fill="#991b1b">BookingException</text>
-
-          <line x1="280" y1="306" x2="280" y2="336" stroke="#16a34a" stroke-width="2"/>
-          <polygon points="275,334 280,342 285,334" fill="#16a34a"/>
-          <text x="295" y="324" font-size="9.5" fill="#16a34a">Yes</text>
-
-          <rect x="135" y="342" width="290" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-          <text x="280" y="361" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Book Seat, Save data/bookings.txt</text>
-          <text x="280" y="376" text-anchor="middle" font-size="9.5" fill="#166534">&amp; Display Digital Ticket Receipt</text>
-
-          <line x1="280" y1="386" x2="280" y2="410" stroke="#334155" stroke-width="2"/>
-          <polygon points="275,408 280,416 285,408" fill="#334155"/>
-          <rect x="165" y="416" width="230" height="32" rx="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-          <text x="280" y="436" text-anchor="middle" font-size="10.5" font-weight="bold">View Ledger / Cancel / Exit</text>
-        </svg>
-        <div class="fig-cap">Figure 4.2: Booking &amp; Cancellation Flowchart</div>
-      </div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>5</span></div>
-  </div>
-
-  <!-- CHAPTER 4.3 (Page 6) -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h3 class="sec">4.3 OOP CLASS &amp; STORAGE DESIGN</h3>
-      <p>
-        Figure 4.3 depicts the UML class hierarchy implemented in CineBook. The abstract class <code>Ticket</code> implements the <code>Bookable</code> interface and captures shared fields such as <code>bookingId</code>, <code>seatNo</code>, and <code>basePrice</code>. Three concrete subclasses—<code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>—override <code>calculateFare()</code>, while <code>BookingManager</code> persists pipe-delimited records in <code>data/bookings.txt</code> (Table 4.1).
-      </p>
-
-      <div class="fig">
-        <svg width="610" height="235" viewBox="0 0 610 235">
-          <rect x="235" y="6" width="140" height="50" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
-          <text x="305" y="22" text-anchor="middle" font-size="9">&laquo;interface&raquo; Bookable</text>
-          <line x1="235" y1="28" x2="375" y2="28" stroke="#4f46e5"/>
-          <text x="242" y="41" font-size="9">+getBookingId(): String</text>
-          <text x="242" y="52" font-size="9">+calculateFare(): double</text>
-
-          <line x1="305" y1="56" x2="305" y2="80" stroke="#4f46e5" stroke-dasharray="4,3" stroke-width="1.5"/>
-
-          <rect x="195" y="80" width="220" height="64" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-          <text x="305" y="96" text-anchor="middle" font-size="9.5" font-weight="bold">&laquo;abstract&raquo; Ticket</text>
-          <line x1="195" y1="102" x2="415" y2="102" stroke="#2563eb"/>
-          <text x="203" y="116" font-size="9">-bookingId, seatNo, basePrice</text>
-          <text x="203" y="128" font-size="9">+getTicketType()*, +getExtraInfo()*</text>
-          <text x="203" y="140" font-size="9">+calculateFare(): double</text>
-
-          <line x1="305" y1="144" x2="305" y2="162" stroke="#2563eb" stroke-width="1.6"/>
-          <line x1="95" y1="162" x2="515" y2="162" stroke="#2563eb" stroke-width="1.6"/>
-          <line x1="95" y1="162" x2="95" y2="178" stroke="#2563eb" stroke-width="1.6"/>
-          <line x1="305" y1="162" x2="305" y2="178" stroke="#2563eb" stroke-width="1.6"/>
-          <line x1="515" y1="162" x2="515" y2="178" stroke="#2563eb" stroke-width="1.6"/>
-
-          <rect x="18" y="178" width="155" height="48" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
-          <text x="95" y="196" text-anchor="middle" font-size="10" font-weight="bold">RegularTicket</text>
-          <text x="95" y="214" text-anchor="middle" font-size="9">basePrice * 1.05</text>
-
-          <rect x="225" y="178" width="160" height="48" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-          <text x="305" y="196" text-anchor="middle" font-size="10" font-weight="bold">VIPTicket</text>
-          <text x="305" y="214" text-anchor="middle" font-size="9">basePrice + 120.0</text>
-
-          <rect x="435" y="178" width="160" height="48" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-          <text x="515" y="196" text-anchor="middle" font-size="10" font-weight="bold">StudentTicket</text>
-          <text x="515" y="214" text-anchor="middle" font-size="9">basePrice * 0.80 (-studentId)</text>
-        </svg>
-        <div class="fig-cap">Figure 4.3: UML Class Diagram of CineBook</div>
-      </div>
-
-      <table>
-        <thead><tr><th>Index</th><th>Field Name</th><th>Storage Format</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td>0</td><td><code>bookingId</code></td><td>String (e.g. CB101)</td><td>Unique identifier for lookup &amp; cancellation</td></tr>
-          <tr><td>1</td><td><code>showId</code></td><td>String (S1, S2, S3)</td><td>Links ticket to specific Show &amp; seat map</td></tr>
-          <tr><td>2</td><td><code>customerName</code></td><td>Base64 UTF-8</td><td>Prevents pipe delimiter collision in text file</td></tr>
-          <tr><td>3</td><td><code>seatNo</code></td><td>String (A1–D6)</td><td>Restores booked seat lock on startup</td></tr>
-          <tr><td>4</td><td><code>ticketType</code></td><td>String</td><td>Reconstructs Regular / VIP / Student subclass</td></tr>
-          <tr><td>5</td><td><code>studentId</code></td><td>Base64 UTF-8</td><td>Stores student USN when StudentTicket is chosen</td></tr>
-        </tbody>
-      </table>
-      <div class="fig-cap" style="text-align:center;">Table 4.1: File Storage Record Structure (data/bookings.txt)</div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>6</span></div>
-  </div>
-
-  <!-- CHAPTER 5: IMPLEMENTATION (Pages 7-10) -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h2 class="chap">CHAPTER 5</h2>
-      <h2 class="chap-sub">IMPLEMENTATION</h2>
-
-      <h3 class="sec">5.1 MODULE DESCRIPTION</h3>
-      <h4 class="mod">&#10148; Ticket Abstraction &amp; Polymorphism Module</h4>
-      <p>
-        The Ticket Module models all movie passes using an abstract parent class <code>Ticket</code> that implements the <code>Bookable</code> interface. Common attributes such as booking ID, movie title, show time, customer name, seat number, and base ticket price are encapsulated as <code>private final</code> fields with public getter methods.
-      </p>
-      <p>
-        To support distinct pricing strategies without duplicate conditional statements, three subclasses extend <code>Ticket</code>: <code>RegularTicket</code> adds a 5% convenience fee, <code>VIPTicket</code> adds a flat Rs.120 recliner and popcorn surcharge, and <code>StudentTicket</code> applies a 20% student concession while capturing the student's USN. Calling <code>calculateFare()</code> on any <code>Ticket</code> reference dispatches the appropriate subclass calculation at runtime.
-      </p>
-      <div class="code-win"><div class="code-bar">Ticket.java, RegularTicket.java, VIPTicket.java, StudentTicket.java</div>public abstract class Ticket implements Bookable {
-    private final String bookingId, showId, movieTitle, showTime, customerName, seatNo;
-    private final double basePrice;
-    public abstract String getTicketType();
-    public abstract String getExtraInfo();
-    protected double round2(double value) { return Math.round(value * 100.0) / 100.0; }
-}
-
-// Subclass 1: RegularTicket (+5% convenience fee)
-public double calculateFare() { return round2(getBasePrice() * 1.05); }
-
-// Subclass 2: VIPTicket (+Rs.120 recliner &amp; popcorn fee)
-public double calculateFare() { return round2(getBasePrice() + 120.0); }
-
-// Subclass 3: StudentTicket (20% student discount + Student USN)
-public double calculateFare() { return round2(getBasePrice() * 0.80); }</div>
-      <div class="fig-cap" style="text-align:center;">Figure 5.1: Ticket Abstraction &amp; Polymorphism Module</div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>7</span></div>
-  </div>
-
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h4 class="mod">&#10148; Show Model &amp; Bookable Interface Module</h4>
-      <p>
-        The <code>Bookable</code> interface defines the core contract shared by all ticket types: retrieving a booking identifier (<code>getBookingId()</code>) and calculating the final ticket price (<code>calculateFare()</code>). Programming against this interface keeps booking and revenue aggregation logic independent of concrete ticket classes.
-      </p>
-      <p>
-        The <code>Show</code> class encapsulates show metadata—show ID, movie title, theater screen name, show timing, and base seat price—alongside a <code>HashSet&lt;String&gt;</code> named <code>bookedSeats</code>. Using a <code>HashSet</code> guarantees O(1) lookup when checking seat availability, locks seats immediately during reservation, and releases seats automatically when a ticket is cancelled.
-      </p>
-      <div class="code-win"><div class="code-bar">Bookable.java &amp; Show.java</div>public interface Bookable {
-    String getBookingId();
-    double calculateFare();
-}
-
-public class Show {
-    public static final int TOTAL_SEATS = 24;
-    private final String id, movieTitle, screen, showTime;
-    private final double basePrice;
-    private final HashSet&lt;String&gt; bookedSeats = new HashSet&lt;&gt;();
-
-    public boolean isSeatBooked(String seat) { return bookedSeats.contains(seat); }
-    public void bookSeat(String seat) { bookedSeats.add(seat); }
-    public void releaseSeat(String seat) { bookedSeats.remove(seat); }
-    public int getAvailableCount() { return TOTAL_SEATS - bookedSeats.size(); }
-}</div>
-      <div class="fig-cap" style="text-align:center;">Figure 5.2: Show Model &amp; Bookable Interface</div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>8</span></div>
-  </div>
-
-  <!-- PAGE 17 -> CHAPTER 5 PAGE 9 -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h4 class="mod" style="margin-top:4px;">&#10148; Booking Manager &amp; Custom Exception Module</h4>
-      <p style="margin-bottom:6px;">
-        <code>BookingManager</code> coordinates show initialization, booking creation, cancellation, fare previewing, and total revenue computation. Before creating a ticket, it validates that the customer name is non-empty, the seat code matches rows A1–D6, the seat is unbooked, and Student tickets provide a valid USN—throwing a custom checked <code>BookingException</code> if any rule fails.
-      </p>
-      <div class="code-win"><div class="code-bar">BookingException.java &amp; BookingManager.java (Booking &amp; Validation)</div>public class BookingException extends Exception {
-    public BookingException(String message) { super(message); }
-}
-public Ticket bookTicket(String showId, String customerName, String seatNo,
-                         String ticketType, String studentId) throws BookingException {
-    Show show = findShow(showId);
-    String seat = seatNo == null ? "" : seatNo.trim().toUpperCase();
-    if (!seat.matches("^[A-D][1-6]$"))
-        throw new BookingException("Please select a valid seat (A1 to D6).");
-    if (show.isSeatBooked(seat))
-        throw new BookingException("Seat " + seat + " is already booked for this show!");
-    Ticket ticket = createTicket("CB" + (nextId++), show, customerName.trim(), seat, ticketType, clean(studentId));
-    show.bookSeat(seat);
-    bookings.add(ticket);
-    saveToFile();
-    return ticket;
-}</div>
-      <div class="fig-cap" style="text-align:center;">Figure 5.3: Booking Manager &amp; Exception Handling</div>
-
-      <h4 class="mod" style="margin-top:8px;">&#10148; File Persistence Module</h4>
-      <p style="margin-bottom:6px;">
-        To ensure bookings survive application restarts without external database setup, <code>saveToFile()</code> writes Base64-encoded ticket records into <code>data/bookings.txt</code> using <code>FileWriter</code>, while <code>loadFromFile()</code> restores both tickets and seat locks via <code>Scanner</code>.
-      </p>
-      <div class="code-win"><div class="code-bar">BookingManager.java (saveToFile)</div>private void saveToFile() {
-    if (storageFile.getParentFile() != null) storageFile.getParentFile().mkdirs();
-    try (FileWriter fw = new FileWriter(storageFile, StandardCharsets.UTF_8)) {
-        fw.write("NEXT|" + nextId + "\n");
-        for (Ticket t : bookings) {
-            String stuId = (t instanceof StudentTicket st) ? st.getStudentId() : "";
-            fw.write(t.getBookingId() + "|" + t.getShowId() + "|" + b64(t.getCustomerName())
-                    + "|" + t.getSeatNo() + "|" + t.getTicketType() + "|" + b64(stuId) + "\n");
-        }
-    } catch (IOException ex) { System.out.println("Save error: " + ex.getMessage()); }
-}</div>
-      <div class="fig-cap" style="text-align:center;">Figure 5.4: File Persistence Module</div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>9</span></div>
-  </div>
-
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h4 class="mod">&#10148; Embedded Java HTTP Server Module</h4>
-      <p>
-        <code>Main.java</code> starts JDK 21's built-in <code>HttpServer</code> on port <code>8080</code> and implements the <code>HttpHandler</code> interface to connect the HTML/CSS/JS frontend to <code>BookingManager</code>. Incoming <code>GET /</code> requests serve <code>web/index.html</code>, while API endpoints (<code>/api/state</code>, <code>/api/book</code>, <code>/api/cancel</code>, and <code>/api/preview</code>) invoke Java domain methods and serialize structured JSON responses.
-      </p>
-      <p>
-        Whenever a validation or double-booking error occurs, <code>Main</code> catches <code>BookingException</code> and responds with HTTP status <code>400</code> and a descriptive JSON error payload so the frontend displays clear feedback immediately.
-      </p>
-      <div class="code-win"><div class="code-bar">Main.java (HttpHandler Request Routing)</div>public void handle(HttpExchange ex) throws IOException {
-    String path = ex.getRequestURI().getPath();
-    if ("/".equals(path)) {
-        send(ex, 200, "text/html; charset=UTF-8", Files.readAllBytes(Path.of("web/index.html")));
-        return;
-    }
-    HashMap&lt;String, String&gt; p = parse(new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
-    try {
-        String json = switch (path) {
-            case "/api/state" -&gt; stateJson();
-            case "/api/book" -&gt; {
-                Ticket t = manager.bookTicket(p.get("showId"), p.get("customerName"),
-                        p.get("seatNo"), p.get("ticketType"), p.get("studentId"));
-                yield "{\"ticket\":" + ticketJson(t) + ",\"state\":" + stateJson() + "}";
-            }
-            case "/api/cancel" -&gt; { manager.cancelBooking(p.get("bookingId")); yield stateJson(); }
-            case "/api/preview" -&gt; "{\"fare\":" + manager.previewFare(p.get("showId"), p.get("ticketType"), p.get("studentId")) + "}";
-            default -&gt; throw new BookingException("Unknown route");
-        };
-        send(ex, 200, "application/json; charset=UTF-8", json.getBytes(StandardCharsets.UTF_8));
-    } catch (BookingException e) {
-        send(ex, 400, "application/json; charset=UTF-8", ("{\"error\":\"" + esc(e.getMessage()) + "\"}").getBytes(StandardCharsets.UTF_8));
-    }
-}</div>
-      <div class="fig-cap" style="text-align:center;">Figure 5.5: Embedded Java HTTP Server Module</div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>10</span></div>
-  </div>
-
-  <!-- CHAPTER 6: SYSTEM TESTING (Page 11) -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h2 class="chap">CHAPTER 6</h2>
-      <h2 class="chap-sub">RESULTS AND DISCUSSION</h2>
-
-      <h3 class="sec">6.1 SYSTEM TESTING</h3>
-      <p>
-        The Movie Ticket &amp; Seat Booking System underwent comprehensive automated verification using <code>CineBookTest.java</code> as well as live interactive browser testing through the embedded HTTP server. All core modules were validated individually and end-to-end to ensure strict adherence to OOP rules and reliable runtime behavior.
-      </p>
-      <p>
-        Polymorphic fare calculation was verified across all three subclasses (<code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>) on equal base prices, confirming accurate surcharge and discount computations. Seat reservation logic was tested by booking seats across multiple shows and attempting a duplicate reservation on an already occupied seat, which correctly threw <code>BookingException</code>.
-      </p>
-      <p>
-        Cancellation and file persistence were verified by cancelling an active reservation, confirming the seat became selectable again in the show map, recalculating total revenue, and reloading a fresh <code>BookingManager</code> instance from <code>data/bookings.txt</code>.
+        CineBook follows a modular three-layer architecture separating the browser user interface, the embedded HTTP server layer, and the core Object-Oriented domain and storage layer. User actions in the browser send standard form-encoded requests using the Fetch API. The server delegates each request to <code>BookingManager</code>, which enforces validation rules, computes fares polymorphically, updates in-memory collections, persists state to disk, and returns updated JSON responses.
       </p>
 
       <table>
-        <thead><tr><th>Test ID</th><th>Action Performed</th><th>Expected Output</th><th>Status</th></tr></thead>
+        <thead>
+          <tr>
+            <th style="width:27%;">PRESENTATION LAYER (UI)</th>
+            <th style="width:33%;">SERVER / CONTROLLER LAYER</th>
+            <th style="width:40%;">DOMAIN &amp; STORAGE LAYER</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td>TC-01</td><td>Polymorphic Fare Calculation (Base ₹200)</td><td>Regular: ₹210.00, VIP: ₹320.00, Student: ₹160.00</td><td><strong>Passed</strong></td></tr>
-          <tr><td>TC-02</td><td>Book Seat B3 on Interstellar (Student)</td><td>Seat B3 locked, ID CB101 generated, Fare ₹200.00</td><td><strong>Passed</strong></td></tr>
-          <tr><td>TC-03</td><td>Attempt Double Booking on Seat B3</td><td>Throws <code>BookingException</code> ("already booked")</td><td><strong>Passed</strong></td></tr>
-          <tr><td>TC-04</td><td>Cancel Booking ID CB103 (Meera Nair)</td><td>Seat C2 freed, Total Revenue updated to ₹570.00</td><td><strong>Passed</strong></td></tr>
-          <tr><td>TC-05</td><td>Reload <code>BookingManager</code> from File</td><td>Saved bookings &amp; seat locks restored accurately</td><td><strong>Passed</strong></td></tr>
+          <tr>
+            <td><strong>Movie Show Cards</strong><br/>Displays <em>Interstellar</em>, <em>The Odyssey</em>, and <em>Parasite</em> with screen, time, base price, and available seat pills</td>
+            <td><strong>Main.java</strong><br/><code>GET /</code> serves <code>web/index.html</code>;<br/><code>/api/state</code> returns JSON snapshot of shows, bookings, and revenue</td>
+            <td><strong>Show.java</strong><br/>Stores show metadata, <code>TOTAL_SEATS = 24</code>, and <code>HashSet&lt;String&gt; bookedSeats</code> for O(1) seat checks</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Seat Map &amp; Form</strong><br/>Rows A&ndash;D with center aisle, clickable chips, clear-all link, ticket class dropdown, live fare total</td>
+            <td><strong>/api/preview &amp; /api/book</strong><br/>Parses <code>seatNos</code> (or legacy <code>seatNo</code>), invokes <code>bookMultipleTickets()</code>, handles <code>BookingException</code> with HTTP 400</td>
+            <td><strong>Ticket Hierarchy</strong><br/>Interface <code>Bookable</code> &rarr; abstract <code>Ticket</code> &rarr; <code>RegularTicket</code> (+5%), <code>VIPTicket</code> (+Rs. 120), <code>StudentTicket</code> (20% off)</td>
+          </tr>
+          <tr>
+            <td><strong>Receipt Modal &amp; Ledger</strong><br/>Shows booking IDs, seat chips, breakdown, total paid; searchable table with Cancel button</td>
+            <td><strong>/api/cancel</strong><br/>Calls <code>manager.cancelBooking(bookingId)</code> and returns refreshed JSON state</td>
+            <td><strong>BookingManager.java</strong><br/>Manages <code>ArrayList&lt;Ticket&gt;</code>, sequential IDs (<code>CB101+</code>), and Base64 pipe-delimited persistence in <code>data/bookings.txt</code></td>
+          </tr>
         </tbody>
       </table>
-      <div class="fig-cap" style="text-align:center;">Table 6.1: Automated &amp; Functional Test Cases</div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>11</span></div>
-  </div>
+      <div class="tbl-cap">Table 4.1: Architecture Design</div>
 
-  <!-- CHAPTER 6.2 RESULTS SCREENSHOTS (Pages 12-14) -->
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h3 class="sec" style="margin-top:0;">6.2 RESULTS</h3>
-      <div class="fig">
-        <img class="ui-shot" src="screenshots/fig6_1_home.png" alt="CineBook Home" />
-        <div class="fig-cap">Figure 6.1: CineBook Home &amp; Live Seat Map</div>
-      </div>
-      <div class="fig">
-        <img class="ui-shot" src="screenshots/fig6_2_student_booking.png" alt="Student Booking" />
-        <div class="fig-cap">Figure 6.2: Student Ticket Seat Selection &amp; Fare Preview</div>
-      </div>
-    </div>
-    <div class="run-foot"><span>Department of ISE</span><span>12</span></div>
-  </div>
-
-  <div class="page">
-    <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <div class="fig">
-        <img class="ui-shot" src="screenshots/fig6_3_receipt.png" alt="Booking Receipt" />
-        <div class="fig-cap">Figure 6.3: Booking Confirmation Receipt Modal</div>
-      </div>
-      <div class="fig">
-        <img class="ui-shot" src="screenshots/fig6_4_seat_map_updated.png" alt="Updated Seat Map" />
-        <div class="fig-cap">Figure 6.4: Updated Seat Availability &amp; Revenue Stats</div>
-      </div>
+      <p style="margin-top:12px;">
+        The project is structured into two packages inside <code>src/</code>: <code>com.cinebook</code> holds the interface, custom exception, booking service, HTTP entry point, and test runner (<code>CineBookTest.java</code>), while <code>com.cinebook.model</code> holds the data and pricing classes (<code>Show</code>, <code>Ticket</code>, <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>). Keeping <code>Ticket</code> representing a single seat ensures that multi-seat bookings stay simple to persist, search, and cancel individually without complicating the data format.
+      </p>
     </div>
     <div class="run-foot"><span>Department of ISE</span><span>13</span></div>
   </div>
 
+  <!-- PAGE 14: CHAPTER 4 CONTINUED (FIGURE 4.1 FLOWCHART) -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <div class="fig">
-        <img class="ui-shot" src="screenshots/fig6_5_bookings_table.png" alt="Bookings Ledger" />
-        <div class="fig-cap">Figure 6.5: Booked Tickets Ledger Table</div>
+      <h3 class="sec" style="margin-top:2px;">4.2 OVERALL SYSTEM FLOWCHART</h3>
+      <div class="fig" style="margin-top:18px;">
+        <svg width="100%" viewBox="0 0 650 470" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;display:block;margin:0 auto;">
+          <defs>
+            <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f6d9a" />
+            </marker>
+          </defs>
+          <text x="325" y="22" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" font-weight="bold" fill="#1e293b">OVERALL SYSTEM FLOWCHART</text>
+
+          <!-- START -->
+          <ellipse cx="325" cy="54" rx="52" ry="18" fill="#d9f0df" stroke="#3c6e4d" stroke-width="1.5"/>
+          <text x="325" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e293b">START</text>
+          <line x1="325" y1="72" x2="325" y2="94" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+
+          <!-- Run Main.java -->
+          <rect x="210" y="96" width="230" height="36" rx="10" fill="#dceaf8" stroke="#3f5f87" stroke-width="1.5"/>
+          <text x="325" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">Run Main.java &amp; Load data/bookings.txt</text>
+          <line x1="325" y1="132" x2="325" y2="154" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+
+          <!-- Display Dashboard -->
+          <rect x="200" y="156" width="250" height="38" rx="10" fill="#dceaf8" stroke="#3f5f87" stroke-width="1.5"/>
+          <text x="325" y="179" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">Open CineBook Web Dashboard (Shows &amp; Seats)</text>
+          <line x1="325" y1="194" x2="325" y2="216" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+
+          <!-- Decision Diamond -->
+          <polygon points="325,218 455,248 325,278 195,248" fill="#fff2cc" stroke="#8a6d1d" stroke-width="1.5"/>
+          <text x="325" y="252" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Select an Operation</text>
+
+          <!-- Branch: Book -->
+          <polyline points="195,248 92,248 92,306" fill="none" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <text x="142" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1e293b">Book Seats</text>
+          <rect x="18" y="308" width="148" height="44" rx="8" fill="#d9f0df" stroke="#3c6e4d" stroke-width="1.5"/>
+          <text x="92" y="327" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1e293b">Validate All Seats</text>
+          <text x="92" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">Create Tickets &amp; Receipt</text>
+
+          <!-- Branch: View -->
+          <line x1="285" y1="269" x2="262" y2="306" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <text x="255" y="294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1e293b">View</text>
+          <rect x="186" y="308" width="148" height="44" rx="8" fill="#dceaf8" stroke="#3f5f87" stroke-width="1.5"/>
+          <text x="260" y="327" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1e293b">All Bookings Ledger</text>
+          <text x="260" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">Search &amp; Filter Records</text>
+
+          <!-- Branch: Cancel -->
+          <line x1="365" y1="269" x2="395" y2="306" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <text x="405" y="294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1e293b">Cancel</text>
+          <rect x="354" y="308" width="148" height="44" rx="8" fill="#fce4d6" stroke="#9e5a34" stroke-width="1.5"/>
+          <text x="428" y="327" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1e293b">Cancel Booking ID</text>
+          <text x="428" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#334155">Release Seat &amp; Remove</text>
+
+          <!-- Branch: Close / Exit -->
+          <polyline points="455,248 565,248 565,308" fill="none" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <text x="515" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1e293b">Stop Server</text>
+          <ellipse cx="565" cy="330" rx="46" ry="20" fill="#f8d7da" stroke="#843c44" stroke-width="1.5"/>
+          <text x="565" y="334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e293b">END</text>
+
+          <!-- Merge into Save & Refresh -->
+          <polyline points="92,352 92,396 196,396" fill="none" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <line x1="260" y1="352" x2="260" y2="375" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <polyline points="428,352 428,396 340,396" fill="none" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+
+          <rect x="198" y="378" width="166" height="40" rx="8" fill="#dceaf8" stroke="#3f5f87" stroke-width="1.5"/>
+          <text x="281" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1e293b">Save State &amp; Update UI</text>
+          <text x="281" y="409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.3" fill="#334155">(bookings.txt + Seat Grid)</text>
+
+          <!-- Loop back to Dashboard -->
+          <polyline points="281,418 281,442 628,442 628,175 452,175" fill="none" stroke="#4f6d9a" stroke-width="1.4" marker-end="url(#fa)"/>
+          <text x="546" y="436" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1e293b">Continue Next Booking</text>
+        </svg>
+        <div class="fig-cap" style="margin-top:16px;">Figure 4.1 Overall System Flowchart</div>
       </div>
-      <div class="fig">
-        <img class="ui-shot" src="screenshots/fig6_6_after_cancel.png" alt="After Cancellation" />
-        <div class="fig-cap">Figure 6.6: Ledger After Cancelling a Reservation</div>
-      </div>
+      <p style="margin-top:26px;">
+        As illustrated in Figure 4.1, any validation error during multi-seat booking (empty seat list, invalid seat code, duplicate seat in the same request, missing Student USN, or an already occupied seat) raises a <code>BookingException</code> and returns HTTP 400 with a clear error message while leaving every seat untouched. Successful bookings and cancellations immediately persist changes to <code>data/bookings.txt</code> and refresh the dashboard stats, show cards, and seat grid.
+      </p>
     </div>
     <div class="run-foot"><span>Department of ISE</span><span>14</span></div>
   </div>
 
-  <!-- CONCLUSION (Page 15) -->
+  <!-- PAGE 15: CHAPTER 5 - IMPLEMENTATION -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h2 class="chap-sub" style="margin-top:8px;">CONCLUSION</h2>
+      <h2 class="chap">CHAPTER 5</h2>
+      <h2 class="chap-sub">IMPLEMENTATION</h2>
+
+      <h3 class="sec">5.1 MODULE DESCRIPTION</h3>
+
+      <h4 class="mod">5.1.1 Main Application &amp; HTTP Server Module (<code>Main.java</code>)</h4>
       <p>
-        The Movie Ticket &amp; Seat Booking System (CineBook) was successfully designed and implemented using Core Java (JDK 21) Object-Oriented Programming concepts paired with an interactive HTML, CSS, and JavaScript web interface. By replacing manual box-office registers with an automated digital seat reservation system, the application achieves accurate seat tracking, transparent fare calculation, and reliable record management.
+        The <code>Main</code> class contains the <code>main()</code> entry point and implements <code>HttpHandler</code>. It reads the optional <code>PORT</code> environment variable (or command-line argument), defaulting to port <code>8080</code>, initializes <code>BookingManager</code> with <code>data/bookings.txt</code>, starts JDK&rsquo;s built-in <code>HttpServer</code>, and automatically opens the local browser when launched directly on desktop. It routes <code>/</code> to <code>web/index.html</code> and handles JSON API routes <code>/api/state</code>, <code>/api/preview</code>, <code>/api/book</code>, and <code>/api/cancel</code>.
       </p>
+
+      <h4 class="mod">5.1.2 Booking Manager Module (<code>BookingManager.java</code>)</h4>
       <p>
-        The project cleanly demonstrates fundamental Java OOP pillars in practice: abstraction and inheritance through the abstract <code>Ticket</code> class and its three specialized subclasses (<code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>), runtime polymorphism via overridden <code>calculateFare()</code> logic, interface abstraction with <code>Bookable</code> and <code>HttpHandler</code>, encapsulation inside <code>Show</code>, and custom error handling via <code>BookingException</code>.
+        <code>BookingManager</code> manages the list of three shows (<em>Interstellar</em> on Screen 1 IMAX at Rs. 250, <em>The Odyssey</em> on Screen 2 Dolby at Rs. 200, and <em>Parasite</em> on Screen 3 Classic at Rs. 150), the <code>ArrayList&lt;Ticket&gt;</code> of active bookings, sequential booking IDs starting at <code>CB101</code>, revenue aggregation, fare previews, and UTF-8 file persistence. Customer names and student IDs are Base64-encoded inside pipe-delimited lines to avoid delimiter conflicts.
       </p>
+
+      <h4 class="mod">5.1.3 Show &amp; Seat Tracking Module (<code>Show.java</code>)</h4>
       <p>
-        Use of Java Collections (<code>ArrayList</code> and <code>HashSet</code>) together with local file persistence (<code>data/bookings.txt</code>) ensures that seat locks and revenue totals remain consistent across application restarts without requiring external database servers or complex setup.
+        Each <code>Show</code> stores movie title, screen label, show time, base ticket price, fixed capacity (<code>TOTAL_SEATS = 24</code>), and a <code>HashSet&lt;String&gt;</code> of booked seat IDs. Using a <code>HashSet</code> prevents duplicate entries and enables instant availability checks via <code>isSeatBooked()</code>, <code>bookSeat()</code>, <code>releaseSeat()</code>, and <code>getAvailableCount()</code>.
       </p>
+
+      <h4 class="mod">5.1.4 Ticket Hierarchy Module (<code>Bookable</code>, <code>Ticket</code>, Subclasses)</h4>
       <p>
-        The bright visual interface—featuring live show availability cards, color-coded Green/Blue/Red theater seat maps, instant digital receipts, and a searchable ledger table—greatly improves usability and makes system behavior immediately clear during demonstrations.
+        The <code>Bookable</code> interface declares <code>getBookingId()</code> and <code>calculateFare()</code>. Abstract class <code>Ticket</code> implements <code>Bookable</code>, stores shared booking fields, and provides <code>round2()</code>. Three concrete subclasses override <code>calculateFare()</code>, <code>getTicketType()</code>, and <code>getExtraInfo()</code>: <code>RegularTicket</code> adds a 5% convenience fee, <code>VIPTicket</code> adds Rs. 120 for recliner seating and popcorn, and <code>StudentTicket</code> applies a 20% discount while recording the student USN/ID.
       </p>
+
+      <h4 class="mod">5.1.5 Multi-Seat Booking &amp; Exception Module (<code>BookingException.java</code>)</h4>
       <p>
-        In future enhancements, the system can be extended with multi-seat group bookings, downloadable QR-code e-tickets, dynamic weekend pricing strategies, user login authentication, and relational database connectivity for multi-theater deployment.
+        <code>bookMultipleTickets()</code> accepts an array of seat codes parsed from the UI&rsquo;s comma-separated <code>seatNos</code> parameter (while <code>/api/book</code> also supports legacy single <code>seatNo</code>). It validates all inputs and every seat before modifying any state, throwing the custom checked exception <code>BookingException</code> if a seat is invalid, duplicated, or already taken.
+      </p>
+
+      <h4 class="mod">5.1.6 Web User Interface Module (<code>web/index.html</code>)</h4>
+      <p>
+        The single-file frontend provides two tabs: <em>Book Tickets</em> (summary KPI cards, show cards, curved screen arc, 4&times;6 seat map with center aisle gap, clickable seat chips, ticket class selector, live combined fare box, and confirmation receipt modal) and <em>All Bookings</em> (real-time search bar and booking ledger with seat badges and Cancel buttons). All dynamic text is HTML-escaped to prevent script injection.
       </p>
     </div>
     <div class="run-foot"><span>Department of ISE</span><span>15</span></div>
   </div>
 
-  <!-- REFERENCES (Page 16) -->
+  <!-- PAGE 16: 5.2 JAVA CONCEPTS & 5.3 PSEUDO CODE (PART 1) -->
   <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
     <div class="content">
-      <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
-      <h2 class="chap-sub" style="margin-top:8px;">REFERENCES</h2>
-      <ul style="font-size:12pt;line-height:2.0;margin-top:24px;list-style-type:'&#10146;  ';">
-        <li>H. Schildt, <em>Java: The Complete Reference</em>, McGraw-Hill Education, 12th Edition.</li>
-        <li>C. S. Horstmann, <em>Core Java Volume I — Fundamentals</em>, Prentice Hall / Pearson, 12th Edition.</li>
-        <li>Oracle Corporation, <em>Java Platform, Standard Edition (JDK 21) API Documentation</em> — <code>com.sun.net.httpserver.HttpServer</code> &amp; <code>java.io</code>. [Online]. Available: https://docs.oracle.com/en/java/javase/21/</li>
-        <li>W3Schools &amp; MDN Web Docs, <em>Java, HTML5, CSS3 &amp; Fetch API Reference</em>. [Online]. Available: https://www.w3schools.com/java/</li>
-      </ul>
+      <h3 class="sec" style="margin-top:4px;">5.2 JAVA CONCEPTS USED</h3>
+      <p><strong>Classes and Objects:</strong> Every major entity&mdash;<code>Show</code>, <code>Ticket</code>, <code>BookingManager</code>, and <code>Main</code>&mdash;is modeled as a dedicated Java class instantiated as objects during execution.</p>
+      <p><strong>Encapsulation:</strong> Fields inside <code>Show</code>, <code>Ticket</code>, and <code>BookingManager</code> are declared <code>private</code> and accessed only through controlled getter and action methods.</p>
+      <p><strong>Abstraction &amp; Interfaces:</strong> <code>Bookable</code> defines a contract for bookable items, while abstract class <code>Ticket</code> holds common ticket attributes and declares abstract methods implemented by subclasses.</p>
+      <p><strong>Inheritance &amp; Polymorphism:</strong> <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code> extend <code>Ticket</code> and override <code>calculateFare()</code>. Calling <code>t.calculateFare()</code> inside <code>getTotalRevenue()</code> dynamically invokes the matching subclass pricing logic.</p>
+      <p><strong>Exception Handling:</strong> Custom checked exception <code>BookingException</code> reports domain errors (missing customer name, invalid/duplicate/occupied seat, missing USN) cleanly as HTTP 400 JSON errors.</p>
+      <p><strong>Collections &amp; File I/O:</strong> <code>ArrayList</code> stores shows and tickets, <code>HashSet</code> tracks booked seats per show, <code>HashMap</code> parses HTTP form bodies, and <code>FileWriter</code> / <code>Scanner</code> with <code>Base64</code> persist bookings in <code>data/bookings.txt</code>.</p>
+
+      <h3 class="sec" style="margin-top:16px;">5.3 PSEUDO CODE</h3>
+      <div class="pseudo">BEGIN
+
+  START HttpServer on PORT (default 8080)
+  LOAD existing shows and saved records from "data/bookings.txt"
+  DISPLAY CineBook Web Dashboard (Shows, Seat Map, Ticket Form)
+
+  WAIT for user action:
+
+  IF action is PREVIEW FARE THEN
+      READ showId, ticketType, studentId
+      CREATE temporary Ticket subclass object
+      RETURN calculateFare() as unitFare
+      DISPLAY unitFare or (selectedCount * unitFare)
+
+  ELSE IF action is BOOK MULTIPLE SEATS THEN
+      READ showId, customerName, seatNos[], ticketType, studentId
+      VALIDATE show exists, customerName not empty, studentId present if Student
+      INITIALIZE empty list validSeats
+      FOR EACH seat in seatNos DO
+          TRIM and convert seat to uppercase
+          IF seat does not match A1-D6 THEN THROW BookingException
+          IF seat is already in validSeats THEN THROW BookingException
+          IF show.isSeatBooked(seat) THEN THROW BookingException
+          ADD seat to validSeats
+      END FOR</div>
     </div>
     <div class="run-foot"><span>Department of ISE</span><span>16</span></div>
+  </div>
+
+  <!-- PAGE 17: 5.3 PSEUDO CODE (PART 2) -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
+      <div class="pseudo" style="margin-top:10px;">      IF validSeats is empty THEN
+          THROW BookingException ("Please select at least one seat.")
+      END IF
+
+      INITIALIZE empty list createdTickets
+      FOR EACH seat in validSeats DO
+          GENERATE bookingId = "CB" + (nextId++)
+          CREATE RegularTicket / VIPTicket / StudentTicket object
+          CALL show.bookSeat(seat)
+          ADD ticket to bookings ArrayList and createdTickets
+      END FOR
+      SAVE all bookings and nextId to "data/bookings.txt"
+      RETURN createdTickets and totalFare
+      DISPLAY Combined Confirmation Receipt Modal
+
+  ELSE IF action is VIEW ALL BOOKINGS THEN
+      READ optional search query
+      FILTER bookings by bookingId, customerName, movieTitle, or seatNo
+      DISPLAY matching Ticket rows in Ledger Table
+
+  ELSE IF action is CANCEL BOOKING THEN
+      READ bookingId
+      SEARCH bookings ArrayList for matching bookingId
+      IF found THEN
+          CALL show.releaseSeat(ticket.getSeatNo())
+          REMOVE ticket from bookings ArrayList
+          SAVE updated bookings to "data/bookings.txt"
+          RETURN updated state JSON
+      ELSE
+          THROW BookingException ("Booking ID not found.")
+      END IF
+
+  ELSE IF server is stopped THEN
+      SHUTDOWN HttpServer
+
+  END IF
+
+END</div>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>17</span></div>
+  </div>
+
+  <!-- PAGE 18: CHAPTER 6 - SYSTEM TESTING -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
+      <h2 class="chap">CHAPTER 6</h2>
+      <h2 class="chap-sub">RESULTS AND DISCUSSION</h2>
+
+      <h3 class="sec">6.1 SYSTEM TESTING</h3>
+      <p>
+        The application was verified through both automated Java assertions in <code>CineBookTest.java</code> and live end-to-end HTTP API and browser tests against the running JDK 21 server. Table 6.1 summarizes the verified functional test cases.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:9%;">TEST ID</th>
+            <th style="width:31%;">TEST ACTIVITY</th>
+            <th style="width:49%;">EXPECTED &amp; VERIFIED RESULT</th>
+            <th style="width:11%;">STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Polymorphic fare calculation</td><td>On Rs. 200 base: Regular = Rs. 210.00 (+5%), VIP = Rs. 320.00 (+Rs. 120), Student = Rs. 160.00 (20% off).</td><td>PASS</td></tr>
+          <tr><td>2</td><td>Launch server &amp; load dashboard</td><td><code>GET /</code> returns HTTP 200; initial state loads 3 shows, 0 bookings, and Rs. 0.00 revenue.</td><td>PASS</td></tr>
+          <tr><td>3</td><td>Live fare preview endpoint</td><td><code>POST /api/preview</code> for <em>Interstellar</em> Regular returns unit fare Rs. 262.50.</td><td>PASS</td></tr>
+          <tr><td>4</td><td>Single-seat booking &amp; double-book block</td><td>Booking <code>B3</code> succeeds; re-booking <code>B3</code> throws <code>BookingException</code>.</td><td>PASS</td></tr>
+          <tr><td>5</td><td>Multi-seat booking (<code>B2,B3,B4</code>)</td><td>Creates 3 tickets (<code>CB101&ndash;CB103</code>), books all 3 seats, combined fare = Rs. 787.50.</td><td>PASS</td></tr>
+          <tr><td>6</td><td>Atomic conflict check (<code>B4,B5</code>)</td><td>Rejected with HTTP 400 because <code>B4</code> is occupied; <code>B5</code> remains available (no partial booking).</td><td>PASS</td></tr>
+          <tr><td>7</td><td>Duplicate / empty seat validation</td><td>Requests with <code>["C1","C1"]</code> or empty seat array throw <code>BookingException</code>; <code>C1</code> stays unbooked.</td><td>PASS</td></tr>
+          <tr><td>8</td><td>Legacy single-seat <code>seatNo</code> fallback</td><td><code>POST /api/book</code> with <code>seatNo=C1</code> (VIP, <em>The Odyssey</em>) returns 1 ticket for Rs. 320.00.</td><td>PASS</td></tr>
+          <tr><td>9</td><td>Seat cancellation &amp; revenue update</td><td>Cancelling <code>CB101</code> frees seat <code>B2</code>, drops count to 3, updates revenue to Rs. 845.00.</td><td>PASS</td></tr>
+          <tr><td>10</td><td>File persistence across reload</td><td>New <code>BookingManager</code> instance reading saved file restores all active tickets and booked seats.</td><td>PASS</td></tr>
+        </tbody>
+      </table>
+      <div class="tbl-cap">Table 6.1: System Test Cases</div>
+
+      <p style="font-size:10.8pt;margin-top:8px;">
+        <strong>Note:</strong> Automated checks were executed via <code>java -cp out com.cinebook.CineBookTest</code> (output: <code>ALL CINEBOOK TESTS PASSED!</code>). Live API tests and browser UI captures confirmed exact response codes, calculations, and seat state synchronization.
+      </p>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>18</span></div>
+  </div>
+
+  <!-- PAGE 19: 6.2 RESULTS AND SCREENSHOTS (PART 1) -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
+      <h3 class="sec" style="margin-top:2px;">6.2 RESULTS AND SCREENSHOTS</h3>
+      <p style="margin-bottom:8px;">
+        The following screenshots were captured from the live CineBook application running on JDK 21, demonstrating multi-seat selection, live combined fare calculation, receipt generation, mixed seat states, and ledger management.
+      </p>
+
+      <div class="fig" style="margin-top:8px;">
+        <img src="screenshots/fig6_1_multi_seat.png" class="ui-shot" alt="Multi-Seat Booking Interface" />
+        <div class="fig-cap">Figure 6.1 Multi-Seat Booking Interface (<em>Interstellar</em> with seats B2, B3, B4 selected)</div>
+      </div>
+
+      <div class="fig" style="margin-top:16px;">
+        <img src="screenshots/fig6_2_receipt.png" class="ui-shot" alt="Combined Multi-Seat Receipt" />
+        <div class="fig-cap">Figure 6.2 Combined Multi-Seat Confirmation Receipt (CB101&ndash;CB103, Total Rs. 787.50)</div>
+      </div>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>19</span></div>
+  </div>
+
+  <!-- PAGE 20: 6.2 RESULTS AND SCREENSHOTS (PART 2) -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
+      <div class="fig" style="margin-top:14px;">
+        <img src="screenshots/fig6_3_student_mixed.png" class="ui-shot-tall" alt="Mixed Seat States and Student Discount" />
+        <div class="fig-cap">Figure 6.3 Mixed Seat States (Booked Red, Selected Blue, Available Green) and Student Discount</div>
+      </div>
+
+      <div class="fig" style="margin-top:22px;">
+        <img src="screenshots/fig6_4_bookings_ledger.png" class="ui-shot-tall" alt="All Bookings Ledger" />
+        <div class="fig-cap">Figure 6.4 Booked Tickets Ledger with Search Filter, Seat Badges, and Cancel Actions</div>
+      </div>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>20</span></div>
+  </div>
+
+  <!-- PAGE 21: CONCLUSION -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
+      <h2 class="chap-sub" style="margin-top:18px;margin-bottom:24px;">CONCLUSION</h2>
+
+      <p style="line-height:1.72;margin-bottom:16px;">
+        The Movie Ticket &amp; Seat Booking System (CineBook) was designed and implemented using Core Java (JDK 21), its built-in HTTP server, and a clean HTML/CSS/JavaScript frontend. The application enables users to browse active movie shows, select multiple seats visually across a theater layout with a center aisle, preview live category-based fares, confirm reservations atomically with a combined digital receipt, search bookings, and cancel individual tickets.
+      </p>
+      <p style="line-height:1.72;margin-bottom:16px;">
+        The project successfully applies key Object-Oriented Programming concepts taught in the third semester: encapsulation, abstraction via the <code>Bookable</code> interface and abstract <code>Ticket</code> class, inheritance and runtime polymorphism across <code>RegularTicket</code>, <code>VIPTicket</code>, and <code>StudentTicket</code>, custom exception handling through <code>BookingException</code>, Java Collections (<code>ArrayList</code>, <code>HashSet</code>, <code>HashMap</code>), and persistent UTF-8 file I/O.
+      </p>
+      <p style="line-height:1.72;margin-bottom:16px;">
+        The current implementation uses flat-file storage (<code>data/bookings.txt</code>), three predefined movie shows, and a fixed 24-seat layout without authentication or payment gateway integration. These choices keep the codebase concise, dependency-free, and easy to understand, demonstrate, and explain during academic evaluation.
+      </p>
+      <p style="line-height:1.72;">
+        Future enhancements may include relational database integration (MySQL/PostgreSQL), admin show management, user accounts with booking history, whole-group cancellation for multi-seat orders, QR-code e-tickets, and integrated online payment processing. These features are noted as possible extensions beyond the scope of the current micro project.
+      </p>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>21</span></div>
+  </div>
+
+  <!-- PAGE 22: REFERENCES -->
+  <div class="page">
+    <div class="run-head">MOVIE TICKET &amp; SEAT BOOKING SYSTEM</div>
+    <div class="content">
+      <h2 class="chap-sub" style="margin-top:18px;margin-bottom:24px;">REFERENCES</h2>
+
+      <ul style="line-height:1.72;">
+        <li style="margin-bottom:12px;text-align:left;">Oracle Java SE Documentation &ndash; <a class="ref-link" href="https://docs.oracle.com/en/java/javase/21/">https://docs.oracle.com/en/java/javase/21/</a></li>
+        <li style="margin-bottom:12px;text-align:left;">JDK 21 <code>com.sun.net.httpserver</code> API Specification &ndash;<br/><a class="ref-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html">https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html</a></li>
+        <li style="margin-bottom:12px;text-align:left;">Oracle Java Tutorials: Object-Oriented Programming Concepts &ndash;<br/><a class="ref-link" href="https://docs.oracle.com/javase/tutorial/java/concepts/">https://docs.oracle.com/javase/tutorial/java/concepts/</a></li>
+        <li style="margin-bottom:12px;text-align:left;">Java Collections Framework Overview &ndash;<br/><a class="ref-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/doc-files/coll-overview.html">https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/doc-files/coll-overview.html</a></li>
+        <li style="margin-bottom:12px;text-align:left;">MDN Web Docs: HTML, CSS, and Fetch API &ndash;<br/><a class="ref-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API</a></li>
+        <li style="margin-bottom:12px;text-align:left;">Schildt, H. (2024). <em>Java: The Complete Reference</em> (13th ed.). McGraw Hill Education.</li>
+        <li style="margin-bottom:12px;text-align:left;">Sierra, K., Bates, B., &amp; Gee, T. (2022). <em>Head First Java: A Brain-Friendly Guide</em> (3rd ed.). O&rsquo;Reilly Media.</li>
+        <li style="margin-bottom:12px;text-align:left;">CineBook Project Source Code Repository &ndash; <a class="ref-link" href="https://github.com/Akashkatageri/CineBook">https://github.com/Akashkatageri/CineBook</a></li>
+      </ul>
+    </div>
+    <div class="run-foot"><span>Department of ISE</span><span>22</span></div>
   </div>
 
 </body>
