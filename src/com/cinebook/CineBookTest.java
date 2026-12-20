@@ -12,9 +12,9 @@ import java.util.ArrayList;
 public class CineBookTest {
     public static void main(String[] args) throws Exception {
         // 1. Polymorphic fare calculation
-        Ticket reg = new RegularTicket("CB1", "S1", "Interstellar", "06:30 PM", "Akash", "A1", 200.0);
-        Ticket vip = new VIPTicket("CB2", "S1", "Interstellar", "06:30 PM", "Akash", "A2", 200.0);
-        Ticket stu = new StudentTicket("CB3", "S1", "Interstellar", "06:30 PM", "Akash", "A3", 200.0, "1CE25IS002");
+        Ticket reg = new RegularTicket("CB1", "S1", "Dune 3", "06:30 PM", "Akash", "A1", 200.0);
+        Ticket vip = new VIPTicket("CB2", "S1", "Dune 3", "06:30 PM", "Akash", "A2", 200.0);
+        Ticket stu = new StudentTicket("CB3", "S1", "Dune 3", "06:30 PM", "Akash", "A3", 200.0, "1CE25IS002");
 
         check(reg.calculateFare() == 210.0, "Regular ticket should add 5% fee");
         check(vip.calculateFare() == 320.0, "VIP ticket should add 120 fee");

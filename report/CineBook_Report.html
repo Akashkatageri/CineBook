@@ -451,7 +451,7 @@
       <div style="margin-top:12px;">
         <div class="toc-row"><span>Figure 2.1 Layered CineBook Application Architecture</span><span class="toc-dots"></span><span class="toc-num">11</span></div>
         <div class="toc-row"><span>Figure 4.1 Overall System Flowchart</span><span class="toc-dots"></span><span class="toc-num">14</span></div>
-        <div class="toc-row"><span>Figure 6.1 Multi-Seat Booking Interface (Interstellar)</span><span class="toc-dots"></span><span class="toc-num">19</span></div>
+        <div class="toc-row"><span>Figure 6.1 Multi-Seat Booking Interface (Dune 3)</span><span class="toc-dots"></span><span class="toc-num">19</span></div>
         <div class="toc-row"><span>Figure 6.2 Combined Multi-Seat Confirmation Receipt</span><span class="toc-dots"></span><span class="toc-num">19</span></div>
         <div class="toc-row"><span>Figure 6.3 Mixed Seat States and Student Discount View</span><span class="toc-dots"></span><span class="toc-num">20</span></div>
         <div class="toc-row"><span>Figure 6.4 Booked Tickets Ledger and Cancellation View</span><span class="toc-dots"></span><span class="toc-num">20</span></div>
@@ -480,7 +480,7 @@
         Booking cinema tickets manually at a counter involves checking printed seating charts, calculating category fares by hand, and writing ticket slips for each customer. As demand increases, manual tracking becomes slow and prone to double-booking errors. A structured computer-based booking system makes seat selection, fare calculation, and record retrieval fast and reliable.
       </p>
       <p>
-        The Movie Ticket &amp; Seat Booking System (CineBook) is a lightweight web application powered by Core Java (JDK 21). It provides an interactive browser dashboard where users can choose among three scheduled shows (<em>Interstellar</em>, <em>The Odyssey</em>, and <em>Parasite</em>), select one or multiple available seats across rows A&ndash;D (columns 1&ndash;6), pick a ticket category (Regular, VIP Recliner, or Student), preview the exact total fare, generate a booking confirmation receipt, search booked tickets, and cancel reservations seat by seat.
+        The Movie Ticket &amp; Seat Booking System (CineBook) is a lightweight web application powered by Core Java (JDK 21). It provides an interactive browser dashboard where users can choose among three scheduled shows (<em>Dune 3</em>, <em>The Odyssey</em>, and <em>Avengers Doomsday</em>), select one or multiple available seats across rows A&ndash;D (columns 1&ndash;6), pick a ticket category (Regular, VIP Recliner, or Student), preview the exact total fare, generate a booking confirmation receipt, search booked tickets, and cancel reservations seat by seat.
       </p>
 
       <h3 class="sec">1.2 PROBLEM STATEMENT</h3>
@@ -668,7 +668,7 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Movie Show Cards</strong><br/>Displays <em>Interstellar</em>, <em>The Odyssey</em>, and <em>Parasite</em> with screen, time, base price, and available seat pills</td>
+            <td><strong>Movie Show Cards</strong><br/>Displays <em>Dune 3</em>, <em>The Odyssey</em>, and <em>Avengers Doomsday</em> with screen, time, base price, and available seat pills</td>
             <td><strong>Main.java</strong><br/><code>GET /</code> serves <code>web/index.html</code>;<br/><code>/api/state</code> returns JSON snapshot of shows, bookings, and revenue</td>
             <td><strong>Show.java</strong><br/>Stores show metadata, <code>TOTAL_SEATS = 24</code>, and <code>HashSet&lt;String&gt; bookedSeats</code> for O(1) seat checks</td>
           </tr>
@@ -791,7 +791,7 @@
 
       <h4 class="mod">5.1.2 Booking Manager Module (<code>BookingManager.java</code>)</h4>
       <p>
-        <code>BookingManager</code> manages the list of three shows (<em>Interstellar</em> on Screen 1 IMAX at Rs. 250, <em>The Odyssey</em> on Screen 2 Dolby at Rs. 200, and <em>Parasite</em> on Screen 3 Classic at Rs. 150), the <code>ArrayList&lt;Ticket&gt;</code> of active bookings, sequential booking IDs starting at <code>CB101</code>, revenue aggregation, fare previews, and UTF-8 file persistence. Customer names and student IDs are Base64-encoded inside pipe-delimited lines to avoid delimiter conflicts.
+        <code>BookingManager</code> manages the list of three shows (<em>Dune 3</em> on Screen 1 IMAX at Rs. 250, <em>The Odyssey</em> on Screen 2 Dolby at Rs. 200, and <em>Avengers Doomsday</em> on Screen 3 Classic at Rs. 150), the <code>ArrayList&lt;Ticket&gt;</code> of active bookings, sequential booking IDs starting at <code>CB101</code>, revenue aggregation, fare previews, and UTF-8 file persistence. Customer names and student IDs are Base64-encoded inside pipe-delimited lines to avoid delimiter conflicts.
       </p>
 
       <h4 class="mod">5.1.3 Show &amp; Seat Tracking Module (<code>Show.java</code>)</h4>
@@ -929,7 +929,7 @@ END</div>
         <tbody>
           <tr><td>1</td><td>Polymorphic fare calculation</td><td>On Rs. 200 base: Regular = Rs. 210.00 (+5%), VIP = Rs. 320.00 (+Rs. 120), Student = Rs. 160.00 (20% off).</td><td>PASS</td></tr>
           <tr><td>2</td><td>Launch server &amp; load dashboard</td><td><code>GET /</code> returns HTTP 200; initial state loads 3 shows, 0 bookings, and Rs. 0.00 revenue.</td><td>PASS</td></tr>
-          <tr><td>3</td><td>Live fare preview endpoint</td><td><code>POST /api/preview</code> for <em>Interstellar</em> Regular returns unit fare Rs. 262.50.</td><td>PASS</td></tr>
+          <tr><td>3</td><td>Live fare preview endpoint</td><td><code>POST /api/preview</code> for <em>Dune 3</em> Regular returns unit fare Rs. 262.50.</td><td>PASS</td></tr>
           <tr><td>4</td><td>Single-seat booking &amp; double-book block</td><td>Booking <code>B3</code> succeeds; re-booking <code>B3</code> throws <code>BookingException</code>.</td><td>PASS</td></tr>
           <tr><td>5</td><td>Multi-seat booking (<code>B2,B3,B4</code>)</td><td>Creates 3 tickets (<code>CB101&ndash;CB103</code>), books all 3 seats, combined fare = Rs. 787.50.</td><td>PASS</td></tr>
           <tr><td>6</td><td>Atomic conflict check (<code>B4,B5</code>)</td><td>Rejected with HTTP 400 because <code>B4</code> is occupied; <code>B5</code> remains available (no partial booking).</td><td>PASS</td></tr>
@@ -959,7 +959,7 @@ END</div>
 
       <div class="fig" style="margin-top:8px;">
         <img src="screenshots/fig6_1_multi_seat.png" class="ui-shot" alt="Multi-Seat Booking Interface" />
-        <div class="fig-cap">Figure 6.1 Multi-Seat Booking Interface (<em>Interstellar</em> with seats B2, B3, B4 selected)</div>
+        <div class="fig-cap">Figure 6.1 Multi-Seat Booking Interface (<em>Dune 3</em> with seats B2, B3, B4 selected)</div>
       </div>
 
       <div class="fig" style="margin-top:16px;">

@@ -22,9 +22,9 @@ public class BookingManager {
 
     public BookingManager(String filePath) {
         this.storageFile = new File(filePath);
-        shows.add(new Show("S1", "Interstellar", "Screen 1 (IMAX)", "06:30 PM", 250.0));
+        shows.add(new Show("S1", "Dune 3", "Screen 1 (IMAX)", "06:30 PM", 250.0));
         shows.add(new Show("S2", "The Odyssey", "Screen 2 (Dolby)", "08:15 PM", 200.0));
-        shows.add(new Show("S3", "Parasite", "Screen 3 (Classic)", "04:00 PM", 150.0));
+        shows.add(new Show("S3", "Avengers Doomsday", "Screen 3 (Classic)", "04:00 PM", 150.0));
         loadFromFile();
     }
 
